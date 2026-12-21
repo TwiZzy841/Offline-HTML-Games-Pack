@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b17">
+  <meta name="description" content="Une bibliothèque de 352 jeux HTML rangés par genre, avec recherche, favoris et lancement rapide.">
+  <title>Playroom — ta bibliothèque de jeux</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="home" aria-label="Playroom, accueil">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">PLAY<span>ROOM</span></span>
+      </a>
+      <div class="sidebar-label">BIBLIOTHÈQUE</div>
+      <nav class="side-nav" aria-label="Navigation principale">
+        <button class="nav-item is-active" data-view="home" type="button"><span class="nav-icon">⌂</span><span>Accueil</span></button>
+        <button class="nav-item" data-view="all" type="button"><span class="nav-icon">▦</span><span>Tous les jeux</span><span class="nav-count" id="nav-count">352</span></button>
+        <button class="nav-item" data-view="favorites" type="button"><span class="nav-icon">♡</span><span>Mes favoris</span></button>
+        <button class="nav-item" data-view="recent" type="button"><span class="nav-icon">◷</span><span>Récemment joués</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label">EXPLORER</div>
+      <nav class="side-nav genre-nav" id="side-genres" aria-label="Genres"></nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong id="sidebar-total">352 jeux prêts</strong><small>Ta collection personnelle</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>COLLECTION</span><i>/</i><strong id="current-location">ACCUEIL</strong></div>
+        <div class="topbar-actions">
+          <label class="top-search">
+            <span>⌕</span>
+            <input id="quick-search" type="search" placeholder="Rechercher un jeu…" autocomplete="off" aria-label="Rechercher un jeu">
+            <kbd>/</kbd>
+          </label>
+          <button class="icon-button" id="random-button" type="button" aria-label="Lancer un jeu au hasard" title="Jeu au hasard">⤨</button>
+          <div class="profile-chip" aria-label="Profil joueur"><span class="profile-avatar">P</span><span class="profile-name">PLAYER</span><span class="profile-caret">⌄</span></div>
+        </div>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="hero-kicker"><span class="live-pip"></span><span id="hero-kicker">TA COLLECTION, À TOI DE JOUER</span></div>
+          <h1 id="hero-title">Le jeu<br><em>commence ici.</em></h1>
+          <p id="hero-description">352 jeux à découvrir. Choisis ton prochain défi et lance-toi.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="hero-play" type="button"><span class="button-play">▶</span><span id="hero-play-label">Découvrir un jeu</span></button>
+            <button class="ghost-button" id="hero-browse" type="button"><span>Explorer la collection</span><span>↗</span></button>
+          </div>
+          <div class="hero-meta"><span id="hero-genre">9 GENRES</span><span class="meta-separator"></span><span>JOUABLES EN HTML</span></div>
+        </div>
+        <div class="hero-art" id="hero-art" aria-hidden="true">
+          <div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div>
+          <div class="hero-cover" id="hero-cover">
+            <span class="cover-corner cover-corner-top">PLAYROOM SELECT</span>
+            <span class="cover-symbol" id="hero-symbol">✦</span>
+            <span class="cover-title" id="hero-cover-title">GAME<br>ON</span>
+            <span class="cover-corner cover-corner-bottom">352 GAME COLLECTION · OFFLINE</span>
+          </div>
+          <div class="floating-chip"><span class="floating-chip-icon">✦</span><span><b>352</b><small>jeux dans la collection</small></span></div>
+        </div>
+        <div class="hero-pagination" id="hero-pagination" aria-label="Jeu mis en avant"></div>
+      </section>
+
+      <section class="recent-section content-section" id="recent-section">
+        <div class="section-heading">
+          <div><div class="section-eyebrow">REPRENDS TA PARTIE</div><h2 id="recent-heading">À toi de jouer</h2></div>
+          <button class="text-button" id="see-recent" type="button">Tout voir <span>→</span></button>
+        </div>
+        <div class="recent-row" id="recent-row"></div>
+      </section>
+
+      <section class="genre-section content-section" id="genre-section">
+        <div class="section-heading">
+          <div><div class="section-eyebrow">TROUVE TON PROCHAIN DÉFI</div><h2>Parcourir par genre</h2></div>
+          <span class="section-side-note">9 UNIVERS À EXPLORER</span>
+        </div>
+        <div class="genre-cards" id="genre-cards"></div>
+      </section>
+
+      <section class="library-section content-section" id="library-section">
+        <div class="section-heading library-heading">
+          <div><div class="section-eyebrow" id="library-eyebrow">TA COLLECTION COMPLÈTE</div><h2 id="library-title">Tous les jeux</h2></div>
+          <div class="library-controls">
+            <label class="filter-search"><span>⌕</span><input id="library-search" type="search" placeholder="Titre ou genre…" autocomplete="off" aria-label="Filtrer les jeux"></label>
+            <label class="sort-label"><span>Trier</span><select id="sort-select" aria-label="Trier les jeux"><option value="az">A → Z</option><option value="za">Z → A</option><option value="genre">Par genre</option><option value="random">Aléatoire</option></select></label>
+            <button class="filter-button" id="favorites-filter" type="button"><span>♡</span> Favoris</button>
+          </div>
+        </div>
+        <div class="filter-pills" id="filter-pills" aria-label="Filtres par genre"></div>
+        <div class="results-line"><span id="results-count">Chargement de la collection…</span><span class="results-tip">↑ ↓ naviguer · Entrée sélectionner · Échap fermer</span></div>
+        <div class="game-grid" id="game-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><div class="empty-icon">⌕</div><h3>Aucun jeu trouvé</h3><p>Essaie un autre titre ou change de genre.</p><button class="ghost-button" id="clear-filters" type="button">Effacer les filtres</button></div>
+      </section>
+
+      <footer class="footer"><div class="footer-brand"><span class="brand-mark mini"><span></span><span></span><span></span></span> PLAYROOM</div><span>Une collection de jeux, prête quand tu l’es.</span><span class="footer-count" id="footer-count">352 JEUX</span></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="details-backdrop" hidden>
+    <section class="details-modal" id="details-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="details-close" type="button" aria-label="Fermer">×</button>
+      <div class="modal-cover" id="modal-cover"><div class="modal-cover-orb"></div><span id="modal-cover-symbol">✦</span><strong id="modal-cover-title"></strong></div>
+      <div class="modal-content">
+        <div class="section-eyebrow" id="modal-genre">GENRE</div>
+        <h2 id="modal-title">Nom du jeu</h2>
+        <p id="modal-description"></p>
+        <div class="modal-facts"><span><i>▣</i> Jeu HTML</span><span><i>◉</i> Collection hors ligne</span><span><i>⌘</i> Clavier ou manette</span></div>
+        <div class="modal-actions"><button class="primary-button" id="modal-play" type="button"><span class="button-play">▶</span> Jouer maintenant</button><button class="favorite-modal" id="modal-favorite" type="button">♡ Ajouter aux favoris</button></div>
+        <div class="modal-file" id="modal-file"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="player-overlay" id="player-overlay" hidden>
+    <div class="player-top"><div><span class="player-live"></span><strong id="player-title">Jeu</strong><small id="player-genre"></small></div><div class="player-controls"><button id="player-fullscreen" type="button">⛶ Plein écran</button><button class="player-exit" id="player-exit" type="button" aria-label="Fermer le jeu">×</button></div></div>
+    <iframe id="game-frame" title="Jeu sélectionné" allow="autoplay; fullscreen; gamepad; pointer-lock; accelerometer; gyroscope" allowfullscreen></iframe>
+  </div>
+</body>
+</html>
