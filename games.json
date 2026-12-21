@@ -1,0 +1,2834 @@
+{
+  "repo": "TwiZzy841/Offline-HTML-Games-Pack",
+  "branch": "master",
+  "count": 352,
+  "genres": [
+    "Sports",
+    "Course et pilotage",
+    "Plateforme et parcours",
+    "Action et combat",
+    "Stratégie, simulation et gestion",
+    "Puzzle et logique",
+    "Arcade et multijoueur",
+    "Aventure et horreur",
+    "Quiz et musique"
+  ],
+  "games": [
+    {
+      "id": "1-on-1-soccer",
+      "title": "1 On 1 Soccer",
+      "file": "1-on-1-soccer.html",
+      "path": "offline/1-on-1-soccer.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "1-on-1-tennis",
+      "title": "1 On 1 Tennis",
+      "file": "1-on-1-tennis.html",
+      "path": "offline/1-on-1-tennis.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "1.12",
+      "title": "Minecraft 1.12",
+      "file": "1.12.html",
+      "path": "offline/1.12.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "1.12_WASM",
+      "title": "Minecraft 1.12 WASM",
+      "file": "1.12_WASM.html",
+      "path": "offline/1.12_WASM.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "1.5",
+      "title": "Minecraft 1.5",
+      "file": "1.5.html",
+      "path": "offline/1.5.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "1.8",
+      "title": "Minecraft 1.8",
+      "file": "1.8.html",
+      "path": "offline/1.8.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "1.8_WASM",
+      "title": "Minecraft 1.8 WASM",
+      "file": "1.8_WASM.html",
+      "path": "offline/1.8_WASM.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "10-minutes-till-dawn",
+      "title": "10 Minutes Till Dawn",
+      "file": "10-minutes-till-dawn.html",
+      "path": "offline/10-minutes-till-dawn.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "12-mini-battles",
+      "title": "12 Mini Battles",
+      "file": "12-mini-battles.html",
+      "path": "offline/12-mini-battles.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "1v1.lol",
+      "title": "1v1.LOL",
+      "file": "1v1.lol.html",
+      "path": "offline/1v1.lol.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "2048-cupcakes",
+      "title": "2048 Cupcakes",
+      "file": "2048-cupcakes.html",
+      "path": "offline/2048-cupcakes.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "2048",
+      "title": "2048",
+      "file": "2048.html",
+      "path": "offline/2048.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "3D-flight-simulator",
+      "title": "3D Flight Simulator",
+      "file": "3D-flight-simulator.html",
+      "path": "offline/3D-flight-simulator.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "3d-free-kick",
+      "title": "3d Free Kick",
+      "file": "3d-free-kick.html",
+      "path": "offline/3d-free-kick.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "8-ball-classic",
+      "title": "8 Ball Classic",
+      "file": "8-ball-classic.html",
+      "path": "offline/8-ball-classic.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "9007199254740992",
+      "title": "9007199254740992",
+      "file": "9007199254740992.html",
+      "path": "offline/9007199254740992.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "Alpha_1.2.6",
+      "title": "Minecraft Alpha 1.2.6",
+      "file": "Alpha_1.2.6.html",
+      "path": "offline/Alpha_1.2.6.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "Beta_1.3",
+      "title": "Minecraft Beta 1.3",
+      "file": "Beta_1.3.html",
+      "path": "offline/Beta_1.3.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "Indev",
+      "title": "Minecraft Indev",
+      "file": "Indev.html",
+      "path": "offline/Indev.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "agar-io-lite",
+      "title": "Agar .Io Lite",
+      "file": "agar-io-lite.html",
+      "path": "offline/agar-io-lite.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "age-of-war-2",
+      "title": "Age Of War 2",
+      "file": "age-of-war-2.html",
+      "path": "offline/age-of-war-2.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "age-of-war",
+      "title": "Age Of War",
+      "file": "age-of-war.html",
+      "path": "offline/age-of-war.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "ages-of-conflict",
+      "title": "Ages Of Conflict",
+      "file": "ages-of-conflict.html",
+      "path": "offline/ages-of-conflict.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "among-us",
+      "title": "Among Us",
+      "file": "among-us.html",
+      "path": "offline/among-us.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "angry-birds-showdown",
+      "title": "Angry Birds Showdown",
+      "file": "angry-birds-showdown.html",
+      "path": "offline/angry-birds-showdown.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "angry-birds-space",
+      "title": "Angry Birds Space",
+      "file": "angry-birds-space.html",
+      "path": "offline/angry-birds-space.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "angry-birds",
+      "title": "Angry Birds",
+      "file": "angry-birds.html",
+      "path": "offline/angry-birds.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "awesome-tanks-2",
+      "title": "Awesome Tanks 2",
+      "file": "awesome-tanks-2.html",
+      "path": "offline/awesome-tanks-2.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "awesome-tanks",
+      "title": "Awesome Tanks",
+      "file": "awesome-tanks.html",
+      "path": "offline/awesome-tanks.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "backrooms",
+      "title": "Backrooms",
+      "file": "backrooms.html",
+      "path": "offline/backrooms.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "bacon-may-die",
+      "title": "Bacon May Die",
+      "file": "bacon-may-die.html",
+      "path": "offline/bacon-may-die.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "bad-ice-cream-2",
+      "title": "Bad Ice Cream 2",
+      "file": "bad-ice-cream-2.html",
+      "path": "offline/bad-ice-cream-2.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "bad-ice-cream-3",
+      "title": "Bad Ice Cream 3",
+      "file": "bad-ice-cream-3.html",
+      "path": "offline/bad-ice-cream-3.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "bad-ice-cream",
+      "title": "Bad Ice Cream",
+      "file": "bad-ice-cream.html",
+      "path": "offline/bad-ice-cream.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "bad-parenting",
+      "title": "Bad Parenting",
+      "file": "bad-parenting.html",
+      "path": "offline/bad-parenting.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "bad-piggies",
+      "title": "Bad Piggies",
+      "file": "bad-piggies.html",
+      "path": "offline/bad-piggies.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "bad-time-simulator",
+      "title": "Bad Time Simulator",
+      "file": "bad-time-simulator.html",
+      "path": "offline/bad-time-simulator.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "baldis-basics",
+      "title": "Baldis Basics",
+      "file": "baldis-basics.html",
+      "path": "offline/baldis-basics.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "bank-robbery-2",
+      "title": "Bank Robbery 2",
+      "file": "bank-robbery-2.html",
+      "path": "offline/bank-robbery-2.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "bank-robbery-3",
+      "title": "Bank Robbery 3",
+      "file": "bank-robbery-3.html",
+      "path": "offline/bank-robbery-3.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "baseball-bros",
+      "title": "Baseball Bros",
+      "file": "baseball-bros.html",
+      "path": "offline/baseball-bros.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "basket-bros",
+      "title": "Basket Bros",
+      "file": "basket-bros.html",
+      "path": "offline/basket-bros.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "basket-random",
+      "title": "Basket Random",
+      "file": "basket-random.html",
+      "path": "offline/basket-random.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "basketball-legends",
+      "title": "Basketball Legends",
+      "file": "basketball-legends.html",
+      "path": "offline/basketball-legends.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "basketball-stars",
+      "title": "Basketball Stars",
+      "file": "basketball-stars.html",
+      "path": "offline/basketball-stars.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "big-ice-tower-tiny-square",
+      "title": "Big Ice Tower Tiny Square",
+      "file": "big-ice-tower-tiny-square.html",
+      "path": "offline/big-ice-tower-tiny-square.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "big-neon-tower-tiny-square",
+      "title": "Big Neon Tower Tiny Square",
+      "file": "big-neon-tower-tiny-square.html",
+      "path": "offline/big-neon-tower-tiny-square.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "big-tower-tiny-square-2",
+      "title": "Big Tower Tiny Square 2",
+      "file": "big-tower-tiny-square-2.html",
+      "path": "offline/big-tower-tiny-square-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "big-tower-tiny-square",
+      "title": "Big Tower Tiny Square",
+      "file": "big-tower-tiny-square.html",
+      "path": "offline/big-tower-tiny-square.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "bit-planes",
+      "title": "Bit Planes",
+      "file": "bit-planes.htm",
+      "path": "offline/bit-planes.htm",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "bitlife",
+      "title": "BitLife",
+      "file": "bitlife.html",
+      "path": "offline/bitlife.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "blocky-snakes",
+      "title": "Blocky Snakes",
+      "file": "blocky-snakes.html",
+      "path": "offline/blocky-snakes.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "bloons-TD-2",
+      "title": "Bloons TD 2",
+      "file": "bloons-TD-2.html",
+      "path": "offline/bloons-TD-2.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "bloons-TD-3",
+      "title": "Bloons TD 3",
+      "file": "bloons-TD-3.html",
+      "path": "offline/bloons-TD-3.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "bloons-TD-4",
+      "title": "Bloons TD 4",
+      "file": "bloons-TD-4.html",
+      "path": "offline/bloons-TD-4.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "bloons-TD-5",
+      "title": "Bloons TD 5",
+      "file": "bloons-TD-5.html",
+      "path": "offline/bloons-TD-5.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "bloons-TD",
+      "title": "Bloons TD",
+      "file": "bloons-TD.html",
+      "path": "offline/bloons-TD.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "bloxorz",
+      "title": "Bloxorz",
+      "file": "bloxorz.html",
+      "path": "offline/bloxorz.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "blumgi-racers",
+      "title": "Blumgi Racers",
+      "file": "blumgi-racers.html",
+      "path": "offline/blumgi-racers.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "blumgi-rocket",
+      "title": "Blumgi Rocket",
+      "file": "blumgi-rocket.html",
+      "path": "offline/blumgi-rocket.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "bob-the-robber-2",
+      "title": "Bob The Robber 2",
+      "file": "bob-the-robber-2.html",
+      "path": "offline/bob-the-robber-2.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "bob-the-robber-5",
+      "title": "Bob The Robber 5",
+      "file": "bob-the-robber-5.html",
+      "path": "offline/bob-the-robber-5.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "bob-the-robber",
+      "title": "Bob The Robber",
+      "file": "bob-the-robber.html",
+      "path": "offline/bob-the-robber.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "bouncy-motors",
+      "title": "Bouncy Motors",
+      "file": "bouncy-motors.html",
+      "path": "offline/bouncy-motors.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "bow-masters",
+      "title": "Bow Masters",
+      "file": "bow-masters.html",
+      "path": "offline/bow-masters.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "boxel-rebound",
+      "title": "Boxel Rebound",
+      "file": "boxel-rebound.html",
+      "path": "offline/boxel-rebound.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "boxing-random",
+      "title": "Boxing Random",
+      "file": "boxing-random.htm",
+      "path": "offline/boxing-random.htm",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "breaking-the-bank",
+      "title": "Breaking The Bank",
+      "file": "breaking-the-bank.html",
+      "path": "offline/breaking-the-bank.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "bubble-shooter",
+      "title": "Bubble Shooter",
+      "file": "bubble-shooter.html",
+      "path": "offline/bubble-shooter.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "burrito-bison-launcha-libre",
+      "title": "Burrito Bison Launcha Libre",
+      "file": "burrito-bison-launcha-libre.html",
+      "path": "offline/burrito-bison-launcha-libre.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "candy-crush",
+      "title": "Candy Crush",
+      "file": "candy-crush.html",
+      "path": "offline/candy-crush.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "capybara-clicker",
+      "title": "Capybara Clicker",
+      "file": "capybara-clicker.html",
+      "path": "offline/capybara-clicker.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "car-drawing",
+      "title": "Car Drawing",
+      "file": "car-drawing.html",
+      "path": "offline/car-drawing.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "car-king-arena",
+      "title": "Car King Arena",
+      "file": "car-king-arena.html",
+      "path": "offline/car-king-arena.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "chaos-faction-2",
+      "title": "Chaos Faction 2",
+      "file": "chaos-faction-2.html",
+      "path": "offline/chaos-faction-2.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "chess",
+      "title": "Chess",
+      "file": "chess.html",
+      "path": "offline/chess.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "choppy-orc",
+      "title": "Choppy Orc",
+      "file": "choppy-orc.html",
+      "path": "offline/choppy-orc.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "circloO-2",
+      "title": "CircloO 2",
+      "file": "circloO-2.html",
+      "path": "offline/circloO-2.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "circloO",
+      "title": "CircloO",
+      "file": "circloO.html",
+      "path": "offline/circloO.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "clash-of-vikings",
+      "title": "Clash Of Vikings",
+      "file": "clash-of-vikings.html",
+      "path": "offline/clash-of-vikings.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "cleanup-io",
+      "title": "Cleanup .Io",
+      "file": "cleanup-io.html",
+      "path": "offline/cleanup-io.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "cluster-rush",
+      "title": "Cluster Rush",
+      "file": "cluster-rush.html",
+      "path": "offline/cluster-rush.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "cookie-clicker",
+      "title": "Cookie Clicker",
+      "file": "cookie-clicker.htm",
+      "path": "offline/cookie-clicker.htm",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "coreball",
+      "title": "Coreball",
+      "file": "coreball.html",
+      "path": "offline/coreball.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "crazy-cars",
+      "title": "Crazy Cars",
+      "file": "crazy-cars.html",
+      "path": "offline/crazy-cars.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "crazy-cattle-3D",
+      "title": "Crazy Cattle 3D",
+      "file": "crazy-cattle-3D.html",
+      "path": "offline/crazy-cattle-3D.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "crazy-crash-landing",
+      "title": "Crazy Crash Landing",
+      "file": "crazy-crash-landing.html",
+      "path": "offline/crazy-crash-landing.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "crazy-motorcycle",
+      "title": "Crazy Motorcycle",
+      "file": "crazy-motorcycle.html",
+      "path": "offline/crazy-motorcycle.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "crossy-road",
+      "title": "Crossy Road",
+      "file": "crossy-road.htm",
+      "path": "offline/crossy-road.htm",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "cut-the-rope-2",
+      "title": "Cut The Rope 2",
+      "file": "cut-the-rope-2.html",
+      "path": "offline/cut-the-rope-2.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "cut-the-rope-holiday-gift",
+      "title": "Cut The Rope Holiday Gift",
+      "file": "cut-the-rope-holiday-gift.html",
+      "path": "offline/cut-the-rope-holiday-gift.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "cut-the-rope-time-travel",
+      "title": "Cut The Rope Time Travel",
+      "file": "cut-the-rope-time-travel.html",
+      "path": "offline/cut-the-rope-time-travel.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "cut-the-rope",
+      "title": "Cut The Rope",
+      "file": "cut-the-rope.html",
+      "path": "offline/cut-the-rope.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "dadish-2",
+      "title": "Dadish 2",
+      "file": "dadish-2.html",
+      "path": "offline/dadish-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "dadish-3",
+      "title": "Dadish 3",
+      "file": "dadish-3.html",
+      "path": "offline/dadish-3.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "dadish",
+      "title": "Dadish",
+      "file": "dadish.html",
+      "path": "offline/dadish.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "deadly-descent",
+      "title": "Deadly Descent",
+      "file": "deadly-descent.html",
+      "path": "offline/deadly-descent.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "death-chase",
+      "title": "Death Chase",
+      "file": "death-chase.html",
+      "path": "offline/death-chase.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "death-run-3D",
+      "title": "Death Run 3D",
+      "file": "death-run-3D.html",
+      "path": "offline/death-run-3D.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "demolition-derby-crash-racing",
+      "title": "Demolition Derby Crash Racing",
+      "file": "demolition-derby-crash-racing.html",
+      "path": "offline/demolition-derby-crash-racing.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "doodle-jump",
+      "title": "Doodle Jump",
+      "file": "doodle-jump.html",
+      "path": "offline/doodle-jump.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "draw-climber",
+      "title": "Draw Climber",
+      "file": "draw-climber.html",
+      "path": "offline/draw-climber.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "dreadhead-parkour",
+      "title": "Dreadhead Parkour",
+      "file": "dreadhead-parkour.htm",
+      "path": "offline/dreadhead-parkour.htm",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "drift-boss",
+      "title": "Drift Boss",
+      "file": "drift-boss.htm",
+      "path": "offline/drift-boss.htm",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "drift-hunters-pro",
+      "title": "Drift Hunters Pro",
+      "file": "drift-hunters-pro.html",
+      "path": "offline/drift-hunters-pro.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "drive-mad",
+      "title": "Drive Mad",
+      "file": "drive-mad.htm",
+      "path": "offline/drive-mad.htm",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "duck-life-2",
+      "title": "Duck Life 2",
+      "file": "duck-life-2.html",
+      "path": "offline/duck-life-2.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "duck-life-3",
+      "title": "Duck Life 3",
+      "file": "duck-life-3.html",
+      "path": "offline/duck-life-3.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "duck-life-4",
+      "title": "Duck Life 4",
+      "file": "duck-life-4.html",
+      "path": "offline/duck-life-4.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "duck-life-5",
+      "title": "Duck Life 5",
+      "file": "duck-life-5.html",
+      "path": "offline/duck-life-5.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "duck-life",
+      "title": "Duck Life",
+      "file": "duck-life.html",
+      "path": "offline/duck-life.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "ducklings-io",
+      "title": "Ducklings .Io",
+      "file": "ducklings-io.html",
+      "path": "offline/ducklings-io.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "eagle-ride",
+      "title": "Eagle Ride",
+      "file": "eagle-ride.html",
+      "path": "offline/eagle-ride.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "earn-to-die-2",
+      "title": "Earn To Die 2",
+      "file": "earn-to-die-2.html",
+      "path": "offline/earn-to-die-2.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "earn-to-die",
+      "title": "Earn To Die",
+      "file": "earn-to-die.html",
+      "path": "offline/earn-to-die.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "eggy-car",
+      "title": "Eggy Car",
+      "file": "eggy-car.html",
+      "path": "offline/eggy-car.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "elastic-face",
+      "title": "Elastic Face",
+      "file": "elastic-face.htm",
+      "path": "offline/elastic-face.htm",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "escape-road-2",
+      "title": "Escape Road 2",
+      "file": "escape-road-2.html",
+      "path": "offline/escape-road-2.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "escape-road-3",
+      "title": "Escape Road 3",
+      "file": "escape-road-3.html",
+      "path": "offline/escape-road-3.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "escape-road",
+      "title": "Escape Road",
+      "file": "escape-road.html",
+      "path": "offline/escape-road.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "escaping-the-prison",
+      "title": "Escaping The Prison",
+      "file": "escaping-the-prison.html",
+      "path": "offline/escaping-the-prison.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "eugenes-life",
+      "title": "Eugenes Life",
+      "file": "eugenes-life.html",
+      "path": "offline/eugenes-life.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "evil-glitch",
+      "title": "Evil Glitch",
+      "file": "evil-glitch.html",
+      "path": "offline/evil-glitch.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "fancy-pants-adventure-2",
+      "title": "Fancy Pants Adventure 2",
+      "file": "fancy-pants-adventure-2.html",
+      "path": "offline/fancy-pants-adventure-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "fancy-pants-adventure",
+      "title": "Fancy Pants Adventure",
+      "file": "fancy-pants-adventure.html",
+      "path": "offline/fancy-pants-adventure.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "fireblob",
+      "title": "Fireblob",
+      "file": "fireblob.html",
+      "path": "offline/fireblob.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "fireboy-and-watergirl-2",
+      "title": "Fireboy And Watergirl 2",
+      "file": "fireboy-and-watergirl-2.html",
+      "path": "offline/fireboy-and-watergirl-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "fireboy-and-watergirl-3",
+      "title": "Fireboy And Watergirl 3",
+      "file": "fireboy-and-watergirl-3.html",
+      "path": "offline/fireboy-and-watergirl-3.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "fireboy-and-watergirl-4",
+      "title": "Fireboy And Watergirl 4",
+      "file": "fireboy-and-watergirl-4.html",
+      "path": "offline/fireboy-and-watergirl-4.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "fireboy-and-watergirl",
+      "title": "Fireboy And Watergirl",
+      "file": "fireboy-and-watergirl.html",
+      "path": "offline/fireboy-and-watergirl.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "flappy-bird",
+      "title": "Flappy Bird",
+      "file": "flappy-bird.html",
+      "path": "offline/flappy-bird.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "fleeing-the-complex",
+      "title": "Fleeing The Complex",
+      "file": "fleeing-the-complex.html",
+      "path": "offline/fleeing-the-complex.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "flood-runner-2",
+      "title": "Flood Runner 2",
+      "file": "flood-runner-2.html",
+      "path": "offline/flood-runner-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "flood-runner-3",
+      "title": "Flood Runner 3",
+      "file": "flood-runner-3.html",
+      "path": "offline/flood-runner-3.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "flood-runner-4",
+      "title": "Flood Runner 4",
+      "file": "flood-runner-4.html",
+      "path": "offline/flood-runner-4.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "fnaf-2",
+      "title": "Five Nights at Freddy’s 2",
+      "file": "fnaf-2.html",
+      "path": "offline/fnaf-2.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "fnaf-3",
+      "title": "Five Nights at Freddy’s 3",
+      "file": "fnaf-3.html",
+      "path": "offline/fnaf-3.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "fnaf-4",
+      "title": "Five Nights at Freddy’s 4",
+      "file": "fnaf-4.html",
+      "path": "offline/fnaf-4.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "fnaf-sister-location",
+      "title": "FNAF: Sister Location",
+      "file": "fnaf-sister-location.html",
+      "path": "offline/fnaf-sister-location.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "fnaf",
+      "title": "Five Nights at Freddy’s",
+      "file": "fnaf.html",
+      "path": "offline/fnaf.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "football-bros",
+      "title": "Football Bros",
+      "file": "football-bros.html",
+      "path": "offline/football-bros.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "football-legends",
+      "title": "Football Legends",
+      "file": "football-legends.html",
+      "path": "offline/football-legends.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "free-rider-3",
+      "title": "Free Rider 3",
+      "file": "free-rider-3.html",
+      "path": "offline/free-rider-3.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "friday-night-funkin",
+      "title": "Friday Night Funkin",
+      "file": "friday-night-funkin.html",
+      "path": "offline/friday-night-funkin.html",
+      "genre": "Quiz et musique",
+      "description": "Questions, jeux de mots, rythme et composition musicale."
+    },
+    {
+      "id": "fruit-ninja",
+      "title": "Fruit Ninja",
+      "file": "fruit-ninja.html",
+      "path": "offline/fruit-ninja.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "funny-battle-2",
+      "title": "Funny Battle 2",
+      "file": "funny-battle-2.html",
+      "path": "offline/funny-battle-2.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "funny-battle",
+      "title": "Funny Battle",
+      "file": "funny-battle.html",
+      "path": "offline/funny-battle.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "funny-mad-racing",
+      "title": "Funny Mad Racing",
+      "file": "funny-mad-racing.html",
+      "path": "offline/funny-mad-racing.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "funny-shooter-2",
+      "title": "Funny Shooter 2",
+      "file": "funny-shooter-2.html",
+      "path": "offline/funny-shooter-2.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "geometry-dash-lite",
+      "title": "Geometry Dash Lite",
+      "file": "geometry-dash-lite.html",
+      "path": "offline/geometry-dash-lite.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "geometry-dash",
+      "title": "Geometry Dash",
+      "file": "geometry-dash.html",
+      "path": "offline/geometry-dash.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "geometry-vibes",
+      "title": "Geometry Vibes",
+      "file": "geometry-vibes.html",
+      "path": "offline/geometry-vibes.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "get-on-top",
+      "title": "Get On Top",
+      "file": "get-on-top.html",
+      "path": "offline/get-on-top.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "getaway-shootout",
+      "title": "Getaway Shootout",
+      "file": "getaway-shootout.html",
+      "path": "offline/getaway-shootout.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "gladi-hoppers",
+      "title": "Gladi Hoppers",
+      "file": "gladi-hoppers.html",
+      "path": "offline/gladi-hoppers.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "google-baseball",
+      "title": "Google Baseball",
+      "file": "google-baseball.html",
+      "path": "offline/google-baseball.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "google-dino",
+      "title": "Google Dino",
+      "file": "google-dino.html",
+      "path": "offline/google-dino.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "granny-2",
+      "title": "Granny 2",
+      "file": "granny-2.html",
+      "path": "offline/granny-2.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "granny",
+      "title": "Granny",
+      "file": "granny.html",
+      "path": "offline/granny.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "guess-their-answer",
+      "title": "Guess Their Answer",
+      "file": "guess-their-answer.html",
+      "path": "offline/guess-their-answer.html",
+      "genre": "Quiz et musique",
+      "description": "Questions, jeux de mots, rythme et composition musicale."
+    },
+    {
+      "id": "hanger-2",
+      "title": "Hanger 2",
+      "file": "hanger-2.html",
+      "path": "offline/hanger-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "happy-wheels",
+      "title": "Happy Wheels",
+      "file": "happy-wheels.html",
+      "path": "offline/happy-wheels.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "helix-jump",
+      "title": "Helix Jump",
+      "file": "helix-jump.html",
+      "path": "offline/helix-jump.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "highway-traffic",
+      "title": "Highway Traffic",
+      "file": "highway-traffic.html",
+      "path": "offline/highway-traffic.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "hill-climb-racing-lite",
+      "title": "Hill Climb Racing Lite",
+      "file": "hill-climb-racing-lite.html",
+      "path": "offline/hill-climb-racing-lite.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "hole-io",
+      "title": "Hole .Io",
+      "file": "hole-io.html",
+      "path": "offline/hole-io.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "house-of-hazards",
+      "title": "House Of Hazards",
+      "file": "house-of-hazards.html",
+      "path": "offline/house-of-hazards.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "hover-racer-drive",
+      "title": "Hover Racer Drive",
+      "file": "hover-racer-drive.html",
+      "path": "offline/hover-racer-drive.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "ice-dodo",
+      "title": "Ice Dodo",
+      "file": "ice-dodo.html",
+      "path": "offline/ice-dodo.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "idle-breakout",
+      "title": "Idle Breakout",
+      "file": "idle-breakout.html",
+      "path": "offline/idle-breakout.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "idle-dice",
+      "title": "Idle Dice",
+      "file": "idle-dice.html",
+      "path": "offline/idle-dice.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "infiltrating-the-airship",
+      "title": "Infiltrating The Airship",
+      "file": "infiltrating-the-airship.html",
+      "path": "offline/infiltrating-the-airship.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "iron-snout",
+      "title": "Iron Snout",
+      "file": "iron-snout.html",
+      "path": "offline/iron-snout.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "jacksmith",
+      "title": "Jacksmith",
+      "file": "jacksmith.html",
+      "path": "offline/jacksmith.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "jetpack-joyride",
+      "title": "Jetpack Joyride",
+      "file": "jetpack-joyride.html",
+      "path": "offline/jetpack-joyride.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "johnny-trigger",
+      "title": "Johnny Trigger",
+      "file": "johnny-trigger.html",
+      "path": "offline/johnny-trigger.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "jumping-shell",
+      "title": "Jumping Shell",
+      "file": "jumping-shell.html",
+      "path": "offline/jumping-shell.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "karate-bros",
+      "title": "Karate Bros",
+      "file": "karate-bros.html",
+      "path": "offline/karate-bros.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "kart-bros",
+      "title": "Kart Bros",
+      "file": "kart-bros.html",
+      "path": "offline/kart-bros.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "kittytoy",
+      "title": "Kittytoy",
+      "file": "kittytoy.html",
+      "path": "offline/kittytoy.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "learn-to-fly-2",
+      "title": "Learn To Fly 2",
+      "file": "learn-to-fly-2.html",
+      "path": "offline/learn-to-fly-2.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "learn-to-fly-3",
+      "title": "Learn To Fly 3",
+      "file": "learn-to-fly-3.html",
+      "path": "offline/learn-to-fly-3.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "learn-to-fly-idle",
+      "title": "Learn To Fly Idle",
+      "file": "learn-to-fly-idle.html",
+      "path": "offline/learn-to-fly-idle.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "learn-to-fly",
+      "title": "Learn To Fly",
+      "file": "learn-to-fly.html",
+      "path": "offline/learn-to-fly.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "level-devil",
+      "title": "Level Devil",
+      "file": "level-devil.html",
+      "path": "offline/level-devil.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "little-alchemy-2",
+      "title": "Little Alchemy 2",
+      "file": "little-alchemy-2.html",
+      "path": "offline/little-alchemy-2.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "madalin-stunt-cars-2",
+      "title": "Madalin Stunt Cars 2",
+      "file": "madalin-stunt-cars-2.html",
+      "path": "offline/madalin-stunt-cars-2.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "madness-project-nexus",
+      "title": "Madness Project Nexus",
+      "file": "madness-project-nexus.html",
+      "path": "offline/madness-project-nexus.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "melon-playground",
+      "title": "Melon Playground",
+      "file": "melon-playground.html",
+      "path": "offline/melon-playground.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "merge-round-racers",
+      "title": "Merge Round Racers",
+      "file": "merge-round-racers.html",
+      "path": "offline/merge-round-racers.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "minesweeper",
+      "title": "Minesweeper",
+      "file": "minesweeper.html",
+      "path": "offline/minesweeper.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "monkey-mart",
+      "title": "Monkey Mart",
+      "file": "monkey-mart.htm",
+      "path": "offline/monkey-mart.htm",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "monster-tracks",
+      "title": "Monster Tracks",
+      "file": "monster-tracks.html",
+      "path": "offline/monster-tracks.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "motherload",
+      "title": "Motherload",
+      "file": "motherload.html",
+      "path": "offline/motherload.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "moto-x3m-2",
+      "title": "Moto X3m 2",
+      "file": "moto-x3m-2.html",
+      "path": "offline/moto-x3m-2.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "moto-x3m-3",
+      "title": "Moto X3m 3",
+      "file": "moto-x3m-3.html",
+      "path": "offline/moto-x3m-3.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "moto-x3m-pool-party",
+      "title": "Moto X3m Pool Party",
+      "file": "moto-x3m-pool-party.html",
+      "path": "offline/moto-x3m-pool-party.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "moto-x3m-spooky-land",
+      "title": "Moto X3m Spooky Land",
+      "file": "moto-x3m-spooky-land.html",
+      "path": "offline/moto-x3m-spooky-land.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "moto-x3m-winter",
+      "title": "Moto X3m Winter",
+      "file": "moto-x3m-winter.html",
+      "path": "offline/moto-x3m-winter.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "moto-x3m",
+      "title": "Moto X3m",
+      "file": "moto-x3m.htm",
+      "path": "offline/moto-x3m.htm",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "murder",
+      "title": "Murder",
+      "file": "murder.html",
+      "path": "offline/murder.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "noob-miner",
+      "title": "Noob Miner",
+      "file": "noob-miner.html",
+      "path": "offline/noob-miner.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "openTTD",
+      "title": "OpenTTD",
+      "file": "openTTD.html",
+      "path": "offline/openTTD.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "opposite-day",
+      "title": "Opposite Day",
+      "file": "opposite-day.html",
+      "path": "offline/opposite-day.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "ovo-2",
+      "title": "Ovo 2",
+      "file": "ovo-2.html",
+      "path": "offline/ovo-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "ovo-3-dimensions",
+      "title": "Ovo 3 Dimensions",
+      "file": "ovo-3-dimensions.html",
+      "path": "offline/ovo-3-dimensions.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "ovo",
+      "title": "Ovo",
+      "file": "ovo.html",
+      "path": "offline/ovo.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "pac-man",
+      "title": "Pac Man",
+      "file": "pac-man.html",
+      "path": "offline/pac-man.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "papas-bakeria",
+      "title": "Papa’S Bakeria",
+      "file": "papas-bakeria.html",
+      "path": "offline/papas-bakeria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-burgeria",
+      "title": "Papa’S Burgeria",
+      "file": "papas-burgeria.html",
+      "path": "offline/papas-burgeria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-cheeseria",
+      "title": "Papa’S Cheeseria",
+      "file": "papas-cheeseria.html",
+      "path": "offline/papas-cheeseria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-cupcakeria",
+      "title": "Papa’S Cupcakeria",
+      "file": "papas-cupcakeria.html",
+      "path": "offline/papas-cupcakeria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-donuteria",
+      "title": "Papa’S Donuteria",
+      "file": "papas-donuteria.html",
+      "path": "offline/papas-donuteria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-freezeria",
+      "title": "Papa’S Freezeria",
+      "file": "papas-freezeria.html",
+      "path": "offline/papas-freezeria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-hot-doggeria",
+      "title": "Papa’S Hot Doggeria",
+      "file": "papas-hot-doggeria.html",
+      "path": "offline/papas-hot-doggeria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-pancakeria",
+      "title": "Papa’S Pancakeria",
+      "file": "papas-pancakeria.html",
+      "path": "offline/papas-pancakeria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-pastaria",
+      "title": "Papa’S Pastaria",
+      "file": "papas-pastaria.html",
+      "path": "offline/papas-pastaria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-pizzeria",
+      "title": "Papa’S Pizzeria",
+      "file": "papas-pizzeria.html",
+      "path": "offline/papas-pizzeria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-scooperia",
+      "title": "Papa’S Scooperia",
+      "file": "papas-scooperia.html",
+      "path": "offline/papas-scooperia.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-sushiria",
+      "title": "Papa’S Sushiria",
+      "file": "papas-sushiria.html",
+      "path": "offline/papas-sushiria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-taco-mia",
+      "title": "Papa’S Taco Mia",
+      "file": "papas-taco-mia.html",
+      "path": "offline/papas-taco-mia.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "papas-wingeria",
+      "title": "Papa’S Wingeria",
+      "file": "papas-wingeria.html",
+      "path": "offline/papas-wingeria.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "paper-io-2",
+      "title": "Paper .Io 2",
+      "file": "paper-io-2.htm",
+      "path": "offline/paper-io-2.htm",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "parking-fury-2",
+      "title": "Parking Fury 2",
+      "file": "parking-fury-2.html",
+      "path": "offline/parking-fury-2.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "parking-fury-3",
+      "title": "Parking Fury 3",
+      "file": "parking-fury-3.html",
+      "path": "offline/parking-fury-3.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "parking-fury",
+      "title": "Parking Fury",
+      "file": "parking-fury.html",
+      "path": "offline/parking-fury.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "picos-school",
+      "title": "Picos School",
+      "file": "picos-school.html",
+      "path": "offline/picos-school.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "ping-pong-chaos",
+      "title": "Ping Pong Chaos",
+      "file": "ping-pong-chaos.html",
+      "path": "offline/ping-pong-chaos.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "pixel-speedrun",
+      "title": "Pixel Speedrun",
+      "file": "pixel-speedrun.html",
+      "path": "offline/pixel-speedrun.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "plants-vs-zombies",
+      "title": "Plants Vs Zombies",
+      "file": "plants-vs-zombies.html",
+      "path": "offline/plants-vs-zombies.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "plonky",
+      "title": "Plonky",
+      "file": "plonky.html",
+      "path": "offline/plonky.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "polytrack",
+      "title": "Polytrack",
+      "file": "polytrack.html",
+      "path": "offline/polytrack.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "poor-bunny",
+      "title": "Poor Bunny",
+      "file": "poor-bunny.html",
+      "path": "offline/poor-bunny.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "pou",
+      "title": "Pou",
+      "file": "pou.html",
+      "path": "offline/pou.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "ragdoll-archers",
+      "title": "Ragdoll Archers",
+      "file": "ragdoll-archers.htm",
+      "path": "offline/ragdoll-archers.htm",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "ragdoll-hit",
+      "title": "Ragdoll Hit",
+      "file": "ragdoll-hit.html",
+      "path": "offline/ragdoll-hit.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "ragdoll-soccer",
+      "title": "Ragdoll Soccer",
+      "file": "ragdoll-soccer.html",
+      "path": "offline/ragdoll-soccer.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "red-ball-4-vol-1",
+      "title": "Red Ball 4 Vol 1",
+      "file": "red-ball-4-vol-1.html",
+      "path": "offline/red-ball-4-vol-1.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "red-ball-4-vol-2",
+      "title": "Red Ball 4 Vol 2",
+      "file": "red-ball-4-vol-2.html",
+      "path": "offline/red-ball-4-vol-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "red-ball-4-vol-3",
+      "title": "Red Ball 4 Vol 3",
+      "file": "red-ball-4-vol-3.html",
+      "path": "offline/red-ball-4-vol-3.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "retro-bowl-college",
+      "title": "Retro Bowl College",
+      "file": "retro-bowl-college.html",
+      "path": "offline/retro-bowl-college.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "retro-bowl",
+      "title": "Retro Bowl",
+      "file": "retro-bowl.html",
+      "path": "offline/retro-bowl.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "retro-highway",
+      "title": "Retro Highway",
+      "file": "retro-highway.html",
+      "path": "offline/retro-highway.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "retro-ping-pong",
+      "title": "Retro Ping Pong",
+      "file": "retro-ping-pong.html",
+      "path": "offline/retro-ping-pong.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "riddle-school-2",
+      "title": "Riddle School 2",
+      "file": "riddle-school-2.html",
+      "path": "offline/riddle-school-2.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "riddle-school-3",
+      "title": "Riddle School 3",
+      "file": "riddle-school-3.html",
+      "path": "offline/riddle-school-3.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "riddle-school-4",
+      "title": "Riddle School 4",
+      "file": "riddle-school-4.html",
+      "path": "offline/riddle-school-4.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "riddle-school-5",
+      "title": "Riddle School 5",
+      "file": "riddle-school-5.html",
+      "path": "offline/riddle-school-5.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "riddle-school",
+      "title": "Riddle School",
+      "file": "riddle-school.html",
+      "path": "offline/riddle-school.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "riddle-transfer-2",
+      "title": "Riddle Transfer 2",
+      "file": "riddle-transfer-2.html",
+      "path": "offline/riddle-transfer-2.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "riddle-transfer",
+      "title": "Riddle Transfer",
+      "file": "riddle-transfer.html",
+      "path": "offline/riddle-transfer.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "rocket-soccer-derby",
+      "title": "Rocket Soccer Derby",
+      "file": "rocket-soccer-derby.html",
+      "path": "offline/rocket-soccer-derby.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "rooftop-run",
+      "title": "Rooftop Run",
+      "file": "rooftop-run.html",
+      "path": "offline/rooftop-run.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "rooftop-snipers-2",
+      "title": "Rooftop Snipers 2",
+      "file": "rooftop-snipers-2.html",
+      "path": "offline/rooftop-snipers-2.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "rooftop-snipers",
+      "title": "Rooftop Snipers",
+      "file": "rooftop-snipers.htm",
+      "path": "offline/rooftop-snipers.htm",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "run-2",
+      "title": "Run 2",
+      "file": "run-2.html",
+      "path": "offline/run-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "run-3",
+      "title": "Run 3",
+      "file": "run-3.html",
+      "path": "offline/run-3.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "run",
+      "title": "Run",
+      "file": "run.html",
+      "path": "offline/run.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "sand-game",
+      "title": "Sand Game",
+      "file": "sand-game.html",
+      "path": "offline/sand-game.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "sandbox-city",
+      "title": "Sandbox City",
+      "file": "sandbox-city.html",
+      "path": "offline/sandbox-city.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "short-life",
+      "title": "Short Life",
+      "file": "short-life.html",
+      "path": "offline/short-life.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "six-cats-under",
+      "title": "Six Cats Under",
+      "file": "six-cats-under.html",
+      "path": "offline/six-cats-under.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "slope-2-player",
+      "title": "Slope 2 Player",
+      "file": "slope-2-player.html",
+      "path": "offline/slope-2-player.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "slope-3",
+      "title": "Slope 3",
+      "file": "slope-3.html",
+      "path": "offline/slope-3.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "slope",
+      "title": "Slope",
+      "file": "slope.html",
+      "path": "offline/slope.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "slow-roads",
+      "title": "Slow Roads",
+      "file": "slow-roads.html",
+      "path": "offline/slow-roads.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "sm-63",
+      "title": "Super Mario 63",
+      "file": "sm-63.html",
+      "path": "offline/sm-63.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "sm-64",
+      "title": "Super Mario 64",
+      "file": "sm-64.html",
+      "path": "offline/sm-64.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "snail-bob-2",
+      "title": "Snail Bob 2",
+      "file": "snail-bob-2.html",
+      "path": "offline/snail-bob-2.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "snail-bob-3",
+      "title": "Snail Bob 3",
+      "file": "snail-bob-3.html",
+      "path": "offline/snail-bob-3.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "snail-bob-4",
+      "title": "Snail Bob 4",
+      "file": "snail-bob-4.html",
+      "path": "offline/snail-bob-4.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "snail-bob-5",
+      "title": "Snail Bob 5",
+      "file": "snail-bob-5.html",
+      "path": "offline/snail-bob-5.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "snail-bob-6",
+      "title": "Snail Bob 6",
+      "file": "snail-bob-6.html",
+      "path": "offline/snail-bob-6.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "snail-bob-7",
+      "title": "Snail Bob 7",
+      "file": "snail-bob-7.html",
+      "path": "offline/snail-bob-7.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "snail-bob-8",
+      "title": "Snail Bob 8",
+      "file": "snail-bob-8.html",
+      "path": "offline/snail-bob-8.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "snail-bob",
+      "title": "Snail Bob",
+      "file": "snail-bob.html",
+      "path": "offline/snail-bob.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "snow-rider",
+      "title": "Snow Rider",
+      "file": "snow-rider.htm",
+      "path": "offline/snow-rider.htm",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "snow-road",
+      "title": "Snow Road",
+      "file": "snow-road.htm",
+      "path": "offline/snow-road.htm",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "snowball-io",
+      "title": "Snowball .Io",
+      "file": "snowball-io.html",
+      "path": "offline/snowball-io.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "soccer-bros",
+      "title": "Soccer Bros",
+      "file": "soccer-bros.html",
+      "path": "offline/soccer-bros.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "soccer-random",
+      "title": "Soccer Random",
+      "file": "soccer-random.htm",
+      "path": "offline/soccer-random.htm",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "space-is-key-2",
+      "title": "Space Is Key 2",
+      "file": "space-is-key-2.html",
+      "path": "offline/space-is-key-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "space-is-key",
+      "title": "Space Is Key",
+      "file": "space-is-key.html",
+      "path": "offline/space-is-key.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "space-waves",
+      "title": "Space Waves",
+      "file": "space-waves.html",
+      "path": "offline/space-waves.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "spacebar-clicker",
+      "title": "Spacebar Clicker",
+      "file": "spacebar-clicker.html",
+      "path": "offline/spacebar-clicker.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "speed-stars",
+      "title": "Speed Stars",
+      "file": "speed-stars.html",
+      "path": "offline/speed-stars.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "sprunki",
+      "title": "Sprunki",
+      "file": "sprunki.html",
+      "path": "offline/sprunki.html",
+      "genre": "Quiz et musique",
+      "description": "Questions, jeux de mots, rythme et composition musicale."
+    },
+    {
+      "id": "stack",
+      "title": "Stack",
+      "file": "stack.html",
+      "path": "offline/stack.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "stacktris",
+      "title": "Stacktris",
+      "file": "stacktris.html",
+      "path": "offline/stacktris.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "state-io",
+      "title": "State .Io",
+      "file": "state-io.html",
+      "path": "offline/state-io.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "stealing-the-diamond",
+      "title": "Stealing The Diamond",
+      "file": "stealing-the-diamond.html",
+      "path": "offline/stealing-the-diamond.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "stick-archers-battle",
+      "title": "Stick Archers Battle",
+      "file": "stick-archers-battle.html",
+      "path": "offline/stick-archers-battle.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "stick-fighter",
+      "title": "Stick Fighter",
+      "file": "stick-fighter.html",
+      "path": "offline/stick-fighter.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "stick-merge",
+      "title": "Stick Merge",
+      "file": "stick-merge.html",
+      "path": "offline/stick-merge.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "stickman-hook",
+      "title": "Stickman Hook",
+      "file": "stickman-hook.html",
+      "path": "offline/stickman-hook.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "subway-surfers-beijing",
+      "title": "Subway Surfers Beijing",
+      "file": "subway-surfers-beijing.html",
+      "path": "offline/subway-surfers-beijing.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "subway-surfers-havana",
+      "title": "Subway Surfers Havana",
+      "file": "subway-surfers-havana.html",
+      "path": "offline/subway-surfers-havana.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "subway-surfers-san-francisco",
+      "title": "Subway Surfers San Francisco",
+      "file": "subway-surfers-san-francisco.html",
+      "path": "offline/subway-surfers-san-francisco.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "super-bike-the-champion",
+      "title": "Super Bike The Champion",
+      "file": "super-bike-the-champion.html",
+      "path": "offline/super-bike-the-champion.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "super-liquid-soccer",
+      "title": "Super Liquid Soccer",
+      "file": "super-liquid-soccer.html",
+      "path": "offline/super-liquid-soccer.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "super-star-car",
+      "title": "Super Star Car",
+      "file": "super-star-car.html",
+      "path": "offline/super-star-car.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "superhot",
+      "title": "Superhot",
+      "file": "superhot.html",
+      "path": "offline/superhot.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "table-tennis-world-tour",
+      "title": "Table Tennis World Tour",
+      "file": "table-tennis-world-tour.html",
+      "path": "offline/table-tennis-world-tour.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "tag",
+      "title": "Tag",
+      "file": "tag.html",
+      "path": "offline/tag.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "tanuki-sunset",
+      "title": "Tanuki Sunset",
+      "file": "tanuki-sunset.html",
+      "path": "offline/tanuki-sunset.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "tap-road",
+      "title": "Tap Road",
+      "file": "tap-road.html",
+      "path": "offline/tap-road.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "temple-of-boom",
+      "title": "Temple Of Boom",
+      "file": "temple-of-boom.html",
+      "path": "offline/temple-of-boom.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "temple-run-2",
+      "title": "Temple Run 2",
+      "file": "temple-run-2.htm",
+      "path": "offline/temple-run-2.htm",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "territorial-io",
+      "title": "Territorial .Io",
+      "file": "territorial-io.html",
+      "path": "offline/territorial-io.html",
+      "genre": "Stratégie, simulation et gestion",
+      "description": "Défense, gestion, progression, vie virtuelle et bacs à sable."
+    },
+    {
+      "id": "tetrominoes",
+      "title": "Tetrominoes",
+      "file": "tetrominoes.html",
+      "path": "offline/tetrominoes.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "the-impossible-quiz-2",
+      "title": "The Impossible Quiz 2",
+      "file": "the-impossible-quiz-2.html",
+      "path": "offline/the-impossible-quiz-2.html",
+      "genre": "Quiz et musique",
+      "description": "Questions, jeux de mots, rythme et composition musicale."
+    },
+    {
+      "id": "the-impossible-quiz",
+      "title": "The Impossible Quiz",
+      "file": "the-impossible-quiz.html",
+      "path": "offline/the-impossible-quiz.html",
+      "genre": "Quiz et musique",
+      "description": "Questions, jeux de mots, rythme et composition musicale."
+    },
+    {
+      "id": "there-is-no-g",
+      "title": "There Is No G",
+      "file": "there-is-no-g.html",
+      "path": "offline/there-is-no-g.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "they-are-coming",
+      "title": "They Are Coming",
+      "file": "they-are-coming.html",
+      "path": "offline/they-are-coming.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "this-is-the-only-level-too",
+      "title": "This Is The Only Level Too",
+      "file": "this-is-the-only-level-too.html",
+      "path": "offline/this-is-the-only-level-too.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "this-is-the-only-level",
+      "title": "This Is The Only Level",
+      "file": "this-is-the-only-level.html",
+      "path": "offline/this-is-the-only-level.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "time-shooter-2",
+      "title": "Time Shooter 2",
+      "file": "time-shooter-2.html",
+      "path": "offline/time-shooter-2.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "time-shooter-3",
+      "title": "Time Shooter 3",
+      "file": "time-shooter-3.htm",
+      "path": "offline/time-shooter-3.htm",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "tiny-fishing",
+      "title": "Tiny Fishing",
+      "file": "tiny-fishing.html",
+      "path": "offline/tiny-fishing.html",
+      "genre": "Arcade et multijoueur",
+      "description": "Parties rapides, défis d’arcade et jeux compétitifs."
+    },
+    {
+      "id": "tomb-of-the-mask",
+      "title": "Tomb Of The Mask",
+      "file": "tomb-of-the-mask.htm",
+      "path": "offline/tomb-of-the-mask.htm",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "trap-the-cat",
+      "title": "Trap The Cat",
+      "file": "trap-the-cat.html",
+      "path": "offline/trap-the-cat.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "trivia-crack",
+      "title": "Trivia Crack",
+      "file": "trivia-crack.html",
+      "path": "offline/trivia-crack.html",
+      "genre": "Quiz et musique",
+      "description": "Questions, jeux de mots, rythme et composition musicale."
+    },
+    {
+      "id": "tube-jumpers",
+      "title": "Tube Jumpers",
+      "file": "tube-jumpers.html",
+      "path": "offline/tube-jumpers.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "tunnel-rush",
+      "title": "Tunnel Rush",
+      "file": "tunnel-rush.html",
+      "path": "offline/tunnel-rush.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "unicycle-hero",
+      "title": "Unicycle Hero",
+      "file": "unicycle-hero.html",
+      "path": "offline/unicycle-hero.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "vex-4",
+      "title": "Vex 4",
+      "file": "vex-4.html",
+      "path": "offline/vex-4.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "vex-5",
+      "title": "Vex 5",
+      "file": "vex-5.html",
+      "path": "offline/vex-5.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "vex-6",
+      "title": "Vex 6",
+      "file": "vex-6.htm",
+      "path": "offline/vex-6.htm",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "vex-7",
+      "title": "Vex 7",
+      "file": "vex-7.htm",
+      "path": "offline/vex-7.htm",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "vex-8",
+      "title": "Vex 8",
+      "file": "vex-8.htm",
+      "path": "offline/vex-8.htm",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "vex-x3m-2",
+      "title": "Vex X3m 2",
+      "file": "vex-x3m-2.html",
+      "path": "offline/vex-x3m-2.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "vex-x3m",
+      "title": "Vex X3m",
+      "file": "vex-x3m.html",
+      "path": "offline/vex-x3m.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "volley-random",
+      "title": "Volley Random",
+      "file": "volley-random.html",
+      "path": "offline/volley-random.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "war-the-knights",
+      "title": "War The Knights",
+      "file": "war-the-knights.html",
+      "path": "offline/war-the-knights.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "we-become-what-we-behold",
+      "title": "We Become What We Behold",
+      "file": "we-become-what-we-behold.html",
+      "path": "offline/we-become-what-we-behold.html",
+      "genre": "Aventure et horreur",
+      "description": "Histoires interactives, infiltration, déduction et horreur."
+    },
+    {
+      "id": "wheelie-bike",
+      "title": "Wheelie Bike",
+      "file": "wheelie-bike.html",
+      "path": "offline/wheelie-bike.html",
+      "genre": "Course et pilotage",
+      "description": "Voitures, motos, glisse et pilotage aérien."
+    },
+    {
+      "id": "wheely-2",
+      "title": "Wheely 2",
+      "file": "wheely-2.html",
+      "path": "offline/wheely-2.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "wheely-3",
+      "title": "Wheely 3",
+      "file": "wheely-3.html",
+      "path": "offline/wheely-3.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "wheely-4",
+      "title": "Wheely 4",
+      "file": "wheely-4.html",
+      "path": "offline/wheely-4.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "wheely-5",
+      "title": "Wheely 5",
+      "file": "wheely-5.html",
+      "path": "offline/wheely-5.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "wheely-6",
+      "title": "Wheely 6",
+      "file": "wheely-6.html",
+      "path": "offline/wheely-6.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "wheely-7",
+      "title": "Wheely 7",
+      "file": "wheely-7.html",
+      "path": "offline/wheely-7.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "wheely-8",
+      "title": "Wheely 8",
+      "file": "wheely-8.html",
+      "path": "offline/wheely-8.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "wheely",
+      "title": "Wheely",
+      "file": "wheely.html",
+      "path": "offline/wheely.html",
+      "genre": "Puzzle et logique",
+      "description": "Réflexion, logique, physique et casse-têtes."
+    },
+    {
+      "id": "wordle-unlimited",
+      "title": "Wordle Unlimited",
+      "file": "wordle-unlimited.html",
+      "path": "offline/wordle-unlimited.html",
+      "genre": "Quiz et musique",
+      "description": "Questions, jeux de mots, rythme et composition musicale."
+    },
+    {
+      "id": "worlds-hardest-game-2",
+      "title": "Worlds Hardest Game 2",
+      "file": "worlds-hardest-game-2.html",
+      "path": "offline/worlds-hardest-game-2.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "worlds-hardest-game-3",
+      "title": "Worlds Hardest Game 3",
+      "file": "worlds-hardest-game-3.html",
+      "path": "offline/worlds-hardest-game-3.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "worlds-hardest-game",
+      "title": "Worlds Hardest Game",
+      "file": "worlds-hardest-game.html",
+      "path": "offline/worlds-hardest-game.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    },
+    {
+      "id": "wrestle-bros",
+      "title": "Wrestle Bros",
+      "file": "wrestle-bros.html",
+      "path": "offline/wrestle-bros.html",
+      "genre": "Sports",
+      "description": "Matchs, duels, sports de raquette et défis d’adresse."
+    },
+    {
+      "id": "yohoho-io",
+      "title": "Yohoho .Io",
+      "file": "yohoho-io.html",
+      "path": "offline/yohoho-io.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "zombie-rush",
+      "title": "Zombie Rush",
+      "file": "zombie-rush.html",
+      "path": "offline/zombie-rush.html",
+      "genre": "Action et combat",
+      "description": "Tir, combats, survie et affrontements en arène."
+    },
+    {
+      "id": "zrist",
+      "title": "Zrist",
+      "file": "zrist.html",
+      "path": "offline/zrist.html",
+      "genre": "Plateforme et parcours",
+      "description": "Sauts, plateformes, réflexes et parcours à obstacles."
+    }
+  ]
+}
