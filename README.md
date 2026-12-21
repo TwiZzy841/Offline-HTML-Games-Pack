@@ -4,6 +4,8 @@
 
 Open [index.html](index.html) to browse all 352 offline games by genre. The catalogue works offline and opens the original files from `offline/`.
 
+For the optional 3D launcher with cover art, search, favourites and recent games, see [Offline Arcade 3D](launcher/README.md). It uses the same `offline/` folder.
+
 
 A repo filled with 352 offline games that each run on a single file. No CDNs are used.
 
