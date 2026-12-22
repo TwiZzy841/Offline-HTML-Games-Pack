@@ -1,0 +1,112 @@
+﻿Extrais tout le ZIP et lance Offline Arcade.exe. Dans les réglages, coche « Afficher uniquement les jeux présents ».
+
+Action & combat — Bacon May Die
+Action & combat — Bad Time Simulator
+Action & combat — Bit Planes
+Action & combat — Evil Glitch
+Action & combat — Iron Snout
+Action & combat — Johnny Trigger
+Action & combat — Stick Archers Battle
+Action & combat — Stick Fighter
+Action & combat — Temple of Boom
+Action & combat — Zombie Rush
+Arcade & adresse — Agar.io Lite
+Arcade & adresse — Angry Birds
+Arcade & adresse — Blumgi Rocket
+Arcade & adresse — Crossy Road
+Arcade & adresse — Doodle Jump
+Arcade & adresse — Elastic Face
+Arcade & adresse — Flappy Bird
+Arcade & adresse — Geometry Dash
+Arcade & adresse — Google Dino
+Arcade & adresse — Hanger 2
+Arcade & adresse — Pac-Man
+Arcade & adresse — Slope
+Arcade & adresse — Subway Surfers San Francisco
+Arcade & adresse — Zrist
+Aventure & plateformes — Big Ice Tower Tiny Square
+Aventure & plateformes — Big Neon Tower Tiny Square
+Aventure & plateformes — Big Tower Tiny Square
+Aventure & plateformes — Big Tower Tiny Square 2
+Aventure & plateformes — Boxel Rebound
+Aventure & plateformes — Choppy Orc
+Aventure & plateformes — Dadish
+Aventure & plateformes — Dadish 2
+Aventure & plateformes — Dadish 3
+Aventure & plateformes — Dreadhead Parkour
+Aventure & plateformes — Fireblob
+Aventure & plateformes — Fireboy and Watergirl
+Aventure & plateformes — Jumping Shell
+Aventure & plateformes — Level Devil
+Aventure & plateformes — Opposite Day
+Aventure & plateformes — OvO
+Aventure & plateformes — OvO 2
+Aventure & plateformes — Pixel Speedrun
+Aventure & plateformes — Plonky
+Aventure & plateformes — Stickman Hook
+Casse-têtes — 2048
+Casse-têtes — 2048 Cupcakes
+Casse-têtes — Bubble Shooter
+Casse-têtes — Candy Crush
+Casse-têtes — Chess
+Casse-têtes — Coreball
+Casse-têtes — Draw Climber
+Casse-têtes — Minesweeper
+Casse-têtes — Stack
+Casse-têtes — Stacktris
+Casse-têtes — Tetrominoes
+Casse-têtes — There Is No Game
+Casse-têtes — Trap the Cat
+Casse-têtes — circloO
+Casse-têtes — circloO 2
+Courses & conduite — Blumgi Racers
+Courses & conduite — Drift Boss
+Courses & conduite — Drive Mad
+Courses & conduite — Eggy Car
+Courses & conduite — Merge Round Racers
+Courses & conduite — Monster Tracks
+Courses & conduite — Moto X3M
+Courses & conduite — Moto X3M 2
+Courses & conduite — Moto X3M Pool Party
+Courses & conduite — Moto X3M Spooky Land
+Courses & conduite — Parking Fury
+Courses & conduite — PolyTrack
+Courses & conduite — Retro Highway
+Courses & conduite — Snow Rider
+Courses & conduite — Wheelie Bike
+Horreur & survie — Five Nights at Freddy’s
+Idle & clicker — Cookie Clicker
+Idle & clicker — Idle Breakout
+Idle & clicker — Spacebar Clicker
+Jeux multijoueurs — Bad Ice Cream 2
+Jeux multijoueurs — Bad Ice Cream 3
+Jeux multijoueurs — Get on Top
+Jeux multijoueurs — Paper.io 2
+Jeux multijoueurs — Poor Bunny
+Jeux multijoueurs — Tag
+Quiz & mots — Trivia Crack
+Quiz & mots — Wordle Unlimited
+Rythme & musique — Sprunki
+Sandbox & création — 9007199254740992
+Sandbox & création — Minecraft 1.8
+Sandbox & création — Minecraft Beta 1.3
+Sandbox & création — Minecraft Indev
+Sandbox & création — Sand Game
+Simulation & gestion — Monkey Mart
+Simulation & gestion — Noob Miner
+Simulation & gestion — Tiny Fishing
+Sport — Basket Random
+Sport — Basketball Stars
+Sport — Boxing Random
+Sport — Football Legends
+Sport — Google Baseball
+Sport — Retro Bowl
+Sport — Retro Ping Pong
+Sport — Soccer Random
+Sport — Table Tennis World Tour
+Sport — Unicycle Hero
+Sport — Volley Random
+Stratégie & défense — Clash of Vikings
+Stratégie & défense — Plants Vs Zombies
+Stratégie & défense — State.io
+Stratégie & défense — Territorial.io
