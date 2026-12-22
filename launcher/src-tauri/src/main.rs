@@ -315,7 +315,7 @@ fn main() {
             });
             Ok(())
         })
-        .invoke_handler({let handler:Box<dyn Fn(tauri::ipc::Invoke)->bool+Send+Sync>=Box::new(tauri::generate_handler![install::install,install::pause_install,player::game_active,
+        .invoke_handler({let handler:Box<dyn Fn(tauri::ipc::Invoke)->bool+Send+Sync>=Box::new(tauri::generate_handler![install::install,install::prioritize,install::pause_install,player::game_active,
             status,
             choose_folder,
             favorite,

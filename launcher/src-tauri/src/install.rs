@@ -13,9 +13,26 @@ use tauri::{Emitter, Manager};
 type Catalog = BTreeMap<String, (usize, u64, String)>;
 static RUNNING: AtomicBool = AtomicBool::new(false);
 static CANCEL: AtomicBool = AtomicBool::new(false);
+// Only the main window can move a catalog entry to the front of the queue.
+static NEXT: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+
+#[tauri::command]
+pub fn prioritize(file: String, lib: tauri::State<'_, Library>) -> Outcome<()> {
+    lib.contains(&file)?;
+    let mut next = NEXT.lock().map_err(error)?;
+    if !RUNNING.load(Ordering::Acquire) {
+        return Err("File de téléchargement arrêtée".into());
+    }
+    *next = Some(file);
+    Ok(())
+}
+
 struct Guard;
 impl Drop for Guard {
     fn drop(&mut self) {
+        if let Ok(mut next) = NEXT.lock() {
+            *next = None;
+        }
         RUNNING.store(false, Ordering::Release)
     }
 }
@@ -88,7 +105,10 @@ fn run(app: tauri::AppHandle, file: Option<String>) -> Outcome<()> {
     let mut failures = 0;
     let mut consecutive = 0;
     let mut last = String::new();
-    for name in names {
+    while !names.is_empty() {
+        let priority = NEXT.lock().map_err(error)?.take();
+        let pos = names.iter().position(|name| priority.as_ref() == Some(*name)).unwrap_or(0);
+        let name = names.remove(pos);
         check()?;
         lib.contains(name)?;
         let (_, size, hash) = &manifest[name];
