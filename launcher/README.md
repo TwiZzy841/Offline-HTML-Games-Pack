@@ -8,7 +8,7 @@ Sélecteur local pour les 352 fichiers du dossier `offline/`. Le catalogue compr
 - **Navigateur** — Placer le fichier compilé `Offline-Arcade-3D.html` à la racine du pack, à côté du dossier `offline`. Ouvrir ce fichier dans un navigateur moderne. L’aperçu WebGL 2 est remplacé par une jaquette fixe si l’accélération 3D est indisponible.
 - **Navigation** — Cliquer sur une jaquette pour sélectionner le jeu, puis sur Jouer. Les flèches gauche et droite changent de jeu et la touche / active la recherche. Faire glisser la cartouche pour la tourner. Le cœur ajoute ou retire un favori. Le bouton de lecture aléatoire sélectionne un jeu parmi les résultats courants.
 
-Sous Windows, Jouer ouvre une zone intégrée à la fenêtre du lanceur. Le bouton Bibliothèque ferme la partie. Le lecteur utilise une iframe isolée et sert uniquement le fichier sélectionné sur 127.0.0.1. Le port local de chaque jeu (27000 à 27351) doit être libre. Les données de WebView2 sont séparées de celles de Chrome. La version navigateur conserve son fonctionnement par onglets.
+Sous Windows, Jouer ouvre une zone intégrée à la fenêtre du lanceur. Le bouton Bibliothèque ferme la partie. Le lecteur utilise une vue native Wry séparée et sert uniquement le fichier sélectionné sur 127.0.0.1. Le port local de chaque jeu (27000 à 27351) doit être libre. Les données de WebView2 sont séparées de celles de Chrome. La version navigateur conserve son fonctionnement par onglets.
 
 ### Sauvegardes
 
@@ -50,3 +50,9 @@ Three.js et React Three Fiber chargent la cartouche glTF et appliquent la jaquet
 ### Crédits
 
 Les jaquettes de `src/covers/` proviennent de [coversv5.zip](https://github.com/cooldude2349/offline-games-downloader/blob/HEAD/coversv5.zip) du projet [offline-games-downloader](https://github.com/cooldude2349/offline-games-downloader). Les illustrations, titres et marques restent la propriété de leurs ayants droit. Polices Manrope et Barlow Condensed via Fontsource. Icônes Lucide.
+
+## Installation automatique depuis la version Windows 1.2
+
+Le premier lancement récupère les cinq ZIP GitHub du pack Lite et des quatre extensions. Le dossier enregistré, ou le dossier offline à côté du lanceur, est prioritaire. Sinon, les jeux vont dans %LOCALAPPDATA%/games.offline.arcade/offline. Prévoir 7 Go libres. Le téléchargement utilise curl.exe de Windows 10/11 et le lecteur utilise [Wry](https://github.com/tauri-apps/wry) via Tauri et Microsoft Edge WebView2.
+
+Le manifeste src-tauri/packs.json contient pour chaque nom autorisé le numéro du pack, la taille et la somme SHA-256. Seuls les jeux absents sont installés. Les fichiers existants sont conservés. Pour réparer un fichier abîmé, le déplacer hors du dossier des jeux et relancer l’application. Une pause conserve les jeux installés. Un téléchargement de ZIP interrompu repart du début de ce ZIP.

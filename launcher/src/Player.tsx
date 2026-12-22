@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, Maximize, RotateCw } from 'lucide-react'
+import { invoke } from '@tauri-apps/api/core'
 
 export type Session = { url: string; title: string }
 
+// The native Wry child occupies the area below this toolbar.
 export default function Player({
   session,
   close,
@@ -10,16 +12,21 @@ export default function Player({
   session: Session
   close: () => void
 }) {
-  const frame = useRef<HTMLIFrameElement>(null)
   const modal = useRef<HTMLDialogElement>(null)
-  const [revision, restart] = useState(0)
-  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  function action(action: string) {
+    invoke('game_action', { action }).catch((e) => setError(String(e)))
+  }
   useEffect(() => {
     modal.current?.showModal()
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    const resize = () => action('resize')
+    window.addEventListener('resize', resize)
+    resize()
     return () => {
       document.body.style.overflow = previous
+      window.removeEventListener('resize', resize)
     }
   }, [])
   return (
@@ -29,43 +36,22 @@ export default function Player({
           <ChevronLeft />
           Bibliothèque
         </button>
-        <strong>{session.title}</strong>
+        <strong>{error || session.title}</strong>
         <button
           title="Relancer le jeu"
           aria-label="Relancer le jeu"
-          onClick={() => {
-            setLoading(true)
-            restart((n) => n + 1)
-          }}
+          onClick={() => action('reload')}
         >
           <RotateCw />
         </button>
         <button
           title="Plein écran"
           aria-label="Plein écran"
-          onClick={() =>
-            frame.current
-              ?.requestFullscreen()
-              .catch(() => modal.current?.requestFullscreen())
-          }
+          onClick={() => action('fullscreen')}
         >
           <Maximize />
         </button>
       </div>
-      {loading && <p>Chargement du jeu…</p>}
-      <iframe
-        key={revision}
-        ref={frame}
-        title={session.title}
-        src={session.url}
-        allow="autoplay; fullscreen; gamepad"
-        allowFullScreen
-        sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads allow-modals"
-        onLoad={() => {
-          setLoading(false)
-          frame.current?.focus()
-        }}
-      />
     </dialog>
   )
 }

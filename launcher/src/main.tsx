@@ -1,3 +1,4 @@
+import Installer from './Installer'
 import { useEffect, useRef, useState, useMemo, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 import { gsap } from 'gsap'
@@ -389,6 +390,9 @@ function App() {
         </div>
       </header>
       <main className="shell">
+        {native && ready && (
+          <Installer count={installed.size} refresh={refresh} />
+        )}
         {current && (
           <section className="hero" aria-label="Jeu sélectionné">
             <div className="intro">

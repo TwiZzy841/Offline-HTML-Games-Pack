@@ -8,6 +8,7 @@ use std::{
     sync::Mutex,
 };
 use tauri::{Manager, State};
+mod install;
 mod player;
 use player::Player;
 
@@ -148,7 +149,12 @@ fn favorite(file: String, enabled: bool, lib: State<Library>) -> Outcome<()> {
 }
 
 #[tauri::command]
-fn launch(file: String, lib: State<Library>, player: State<Player>) -> Outcome<String> {
+async fn launch(
+    webview: tauri::Webview,
+    file: String,
+    lib: State<'_, Library>,
+    player: State<'_, Player>,
+) -> Outcome<String> {
     lib.contains(&file)?;
     let db = lib.db.lock().map_err(error)?;
     let dir = lib
@@ -167,14 +173,25 @@ fn launch(file: String, lib: State<Library>, player: State<Player>) -> Outcome<S
         .iter()
         .position(|f| f == &file)
         .ok_or("Jeu inconnu")?;
+    drop(db);
     let url = player.start(path, index)?;
+    if let Err(e) = player::show(&webview, &url) {
+        let _ = player.close();
+        return Err(e);
+    }
+    let db = lib.db.lock().map_err(error)?;
     db.execute("INSERT OR REPLACE INTO history VALUES (?1)", [file])
         .map_err(error)?;
     Ok(url)
 }
 
 #[tauri::command]
-fn close_game(player: State<Player>) -> Outcome<()> {
+async fn close_game(webview: tauri::Webview, player: State<'_, Player>) -> Outcome<()> {
+    if let Some(game) = webview.get_webview("game") {
+        game.close().map_err(error)?;
+    }
+    let _ = webview.window().set_fullscreen(false);
+    let _ = webview.set_focus();
     player.close()
 }
 
@@ -292,7 +309,7 @@ fn main() {
             });
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![
+        .invoke_handler({let handler:Box<dyn Fn(tauri::ipc::Invoke)->bool+Send+Sync>=Box::new(tauri::generate_handler![install::install,install::pause_install,player::game_action,
             status,
             choose_folder,
             favorite,
@@ -300,7 +317,7 @@ fn main() {
             import_save,
             export_save,
             close_game, launch
-        ])
+        ]); move |invoke:tauri::ipc::Invoke| { if invoke.message.webview().label()!="main" {return false;} handler(invoke) }})
         .run(tauri::generate_context!())
         .expect("Démarrage impossible");
 }

@@ -1110,15 +1110,42 @@ dialog::backdrop {
 .gameBar button:hover {
   filter: brightness(1.2);
 }
-.game iframe {
-  flex: 1;
-  width: 100%;
-  border: 0;
-  min-height: 0;
+.gameBar {
+  height: 60px;
 }
-.game p {
-  position: absolute;
-  top: 50%;
-  align-self: center;
-  pointer-events: none;
+.install {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #bcff5733;
+  background: #1a2020;
+  padding: 16px 21px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.install > svg {
+  color: var(--acid);
+}
+.install div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.install small {
+  display: block;
+  color: #ceceda;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.install progress {
+  accent-color: var(--acid);
+  width: 20%;
+  height: 9px;
+}
+.install button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--acid);
+  font-weight: 800;
+  color: #141909;
 }
