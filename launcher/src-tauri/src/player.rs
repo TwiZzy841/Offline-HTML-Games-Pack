@@ -23,9 +23,10 @@ impl Player {
         active.take();
         // Keep localStorage separate and stable across sessions for each game.
         let port = 27000 + index as u16;
-        let listener = TcpListener::bind(("127.0.0.1", port)).map_err(|_| {
-            format!("Port local {port} indisponible. Ferme l’autre instance ou réessaie.")
-        })?;
+        let listener = TcpListener::bind(("127.0.0.1", port))
+            .or_else(|_| TcpListener::bind(("127.0.0.1", 0)))
+            .map_err(error)?;
+        let port = listener.local_addr().map_err(error)?.port();
         listener.set_nonblocking(true).map_err(error)?;
         let mut random = [0u8; 16];
         getrandom::fill(&mut random).map_err(error)?;
@@ -36,7 +37,11 @@ impl Player {
             .spawn(move || loop {
                 match listener.accept() {
                     Ok((socket, _)) => {
-                        let _ = serve(socket, &route, port, &path);
+                        let route = route.clone();
+                        let path = path.clone();
+                        std::thread::spawn(move || {
+                            let _ = serve(socket, &route, port, &path);
+                        });
                     }
                     Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {}
                     Err(_) => break,
@@ -85,49 +90,32 @@ fn serve(mut stream: TcpStream, route: &str, port: u16, path: &Path) -> std::io:
     Ok(())
 }
 
-use tauri::{LogicalPosition, LogicalSize, Manager, Webview};
-fn size(main: &Webview) -> Outcome<LogicalSize<f64>> {
-    let win = main.window();
-    let size = win
-        .inner_size()
-        .map_err(error)?
-        .to_logical::<f64>(win.scale_factor().map_err(error)?);
-    Ok(LogicalSize::new(
-        size.width.max(1.),
-        (size.height - 60.).max(1.),
-    ))
-}
+use tauri::{Manager, Webview, WebviewUrl, WebviewWindowBuilder};
 
-pub fn show(main: &Webview, url: &str) -> Outcome<()> {
+pub fn show(main: &Webview, url: &str, file: &str) -> Outcome<()> {
+    if main.get_webview_window("game").is_some() {
+        return Err("Ferme la partie ouverte avant de continuer.".into());
+    }
     let target: tauri::Url = url.parse().map_err(error)?;
-    let origin = target.origin();
-    let builder = tauri::webview::WebviewBuilder::new("game", tauri::WebviewUrl::External(target))
-        .on_navigation(move |u| u.origin() == origin)
-        .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny);
-    let game = main
-        .window()
-        .add_child(builder, LogicalPosition::new(0., 60.), size(main)?)
+    let initial = target.clone();
+    let game = WebviewWindowBuilder::new(main.app_handle(), "game", WebviewUrl::External(target))
+        .title(format!(
+            "Arcade  •  {file}  —  Fermer pour revenir à la bibliothèque"
+        ))
+        .inner_size(1280., 800.)
+        .maximized(true)
+        .resizable(true)
+        .on_navigation(move |url| {
+            url.as_str().split('#').next() == initial.as_str().split('#').next()
+                || url.as_str() == "about:blank"
+        })
+        .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
+        .build()
         .map_err(error)?;
     let _ = game.set_focus();
     Ok(())
 }
 #[tauri::command]
-pub async fn game_action(webview: Webview, action: String) -> Outcome<()> {
-    let Some(game) = webview.get_webview("game") else {
-        return Ok(());
-    };
-    match action.as_str() {
-        "resize" => game.set_size(size(&webview)?).map_err(error)?,
-        "reload" => game.reload().map_err(error)?,
-        "fullscreen" => {
-            let w = webview.window();
-            w.set_fullscreen(!w.is_fullscreen().map_err(error)?)
-                .map_err(error)?;
-        }
-        _ => return Err("Commande inconnue".into()),
-    }
-    if action != "resize" {
-        let _ = game.set_focus();
-    }
-    Ok(())
+pub fn game_active(webview: Webview) -> bool {
+    webview.get_webview_window("game").is_some()
 }

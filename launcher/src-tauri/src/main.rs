@@ -41,27 +41,19 @@ impl Library {
             .query_row("SELECT folder FROM config WHERE id=1", [], |row| row.get(0))
             .optional()
             .map_err(error)?;
-        if let Some(path) = saved {
-            return Ok(Some(PathBuf::from(path)));
-        }
-        for start in [
-            std::env::current_exe()
-                .ok()
-                .and_then(|p| p.parent().map(Path::to_owned)),
-            std::env::current_dir().ok(),
-        ]
-        .into_iter()
-        .flatten()
-        {
-            for dir in start.ancestors().take(6) {
-                let folder = dir.join("offline");
-                if folder.is_dir() {
-                    return Ok(Some(folder));
-                }
-                if dir.ends_with("offline") {
-                    return Ok(Some(dir.to_owned()));
-                }
+        let local = std::env::current_exe()
+            .ok()
+            .and_then(|p| p.parent().map(|d| d.join("offline")));
+        let saved = saved.map(PathBuf::from).filter(|p| p.is_dir());
+        if let Some(p) = local.filter(|p| p.is_dir() && !self.scan(p).is_empty()) {
+            if self.scan(&p).len() == self.files.len()
+                || saved.as_ref().is_none_or(|d| self.scan(d).is_empty())
+            {
+                return Ok(Some(p));
             }
+        }
+        if saved.is_some() {
+            return Ok(saved);
         }
         Ok(None)
     }
@@ -150,6 +142,7 @@ fn favorite(file: String, enabled: bool, lib: State<Library>) -> Outcome<()> {
 
 #[tauri::command]
 async fn launch(
+    direct: bool,
     webview: tauri::Webview,
     file: String,
     lib: State<'_, Library>,
@@ -174,8 +167,14 @@ async fn launch(
         .position(|f| f == &file)
         .ok_or("Jeu inconnu")?;
     drop(db);
-    let url = player.start(path, index)?;
-    if let Err(e) = player::show(&webview, &url) {
+    let url = if direct {
+        tauri::Url::from_file_path(&path)
+            .map_err(|_| "Chemin local incorrect")?
+            .to_string()
+    } else {
+        player.start(path, index)?
+    };
+    if let Err(e) = player::show(&webview, &url, &file) {
         let _ = player.close();
         return Err(e);
     }
@@ -188,7 +187,7 @@ async fn launch(
 #[tauri::command]
 async fn close_game(webview: tauri::Webview, player: State<'_, Player>) -> Outcome<()> {
     if let Some(game) = webview.get_webview("game") {
-        game.close().map_err(error)?;
+        game.window().close().map_err(error)?;
     }
     let _ = webview.window().set_fullscreen(false);
     let _ = webview.set_focus();
@@ -290,7 +289,14 @@ async fn export_save(file: String, id: i64, lib: State<'_, Library>) -> Outcome<
 }
 
 fn main() {
+    let _ = rustls::crypto::ring::default_provider().install_default();
     tauri::Builder::default()
+        .on_window_event(|w,e|{if matches!(e,tauri::WindowEvent::Destroyed){
+            if w.label()=="game"{
+                let _=w.state::<Player>().close();
+                if let Some(main)=w.get_webview_window("main"){let _=main.set_focus();}
+            }else if w.label()=="main"{if let Some(game)=w.get_webview_window("game"){let _=game.close();}}
+        }})
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;
@@ -309,7 +315,7 @@ fn main() {
             });
             Ok(())
         })
-        .invoke_handler({let handler:Box<dyn Fn(tauri::ipc::Invoke)->bool+Send+Sync>=Box::new(tauri::generate_handler![install::install,install::pause_install,player::game_action,
+        .invoke_handler({let handler:Box<dyn Fn(tauri::ipc::Invoke)->bool+Send+Sync>=Box::new(tauri::generate_handler![install::install,install::pause_install,player::game_active,
             status,
             choose_folder,
             favorite,

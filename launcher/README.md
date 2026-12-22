@@ -8,7 +8,7 @@ Sélecteur local pour les 352 fichiers du dossier `offline/`. Le catalogue compr
 - **Navigateur** — Placer le fichier compilé `Offline-Arcade-3D.html` à la racine du pack, à côté du dossier `offline`. Ouvrir ce fichier dans un navigateur moderne. L’aperçu WebGL 2 est remplacé par une jaquette fixe si l’accélération 3D est indisponible.
 - **Navigation** — Cliquer sur une jaquette pour sélectionner le jeu, puis sur Jouer. Les flèches gauche et droite changent de jeu et la touche / active la recherche. Faire glisser la cartouche pour la tourner. Le cœur ajoute ou retire un favori. Le bouton de lecture aléatoire sélectionne un jeu parmi les résultats courants.
 
-Sous Windows, Jouer ouvre une zone intégrée à la fenêtre du lanceur. Le bouton Bibliothèque ferme la partie. Le lecteur utilise une vue native Wry séparée et sert uniquement le fichier sélectionné sur 127.0.0.1. Le port local de chaque jeu (27000 à 27351) doit être libre. Les données de WebView2 sont séparées de celles de Chrome. La version navigateur conserve son fonctionnement par onglets.
+Sous Windows, Jouer ouvre une fenêtre de jeu du lanceur. Fermer la fenêtre de jeu ramène à la console. Le lecteur utilise une vue native Wry séparée et sert uniquement le fichier sélectionné sur 127.0.0.1. Un autre port est choisi si celui du jeu est occupé. Les réglages proposent aussi une ouverture locale directe dans le lecteur. Les données de WebView2 sont séparées de celles de Chrome. La version navigateur conserve son fonctionnement par onglets.
 
 ### Sauvegardes
 
@@ -42,7 +42,7 @@ Les sources modifiables sont dans `blender/`. Les exports sont déjà présents 
 
 ```sh
 blender -b -P blender/cartridge.py
-blender -b -P blender/horizon.py
+blender -b -P blender/orbit.py
 ```
 
 Three.js et React Three Fiber chargent la cartouche glTF et appliquent la jaquette avec un shader GLSL. GSAP anime le changement de sélection. Le paysage est un rendu fixe Blender. `src/games.json` fournit les noms de fichiers autorisés au code Rust et les titres, genres et jaquettes à React.
@@ -51,8 +51,10 @@ Three.js et React Three Fiber chargent la cartouche glTF et appliquent la jaquet
 
 Les jaquettes de `src/covers/` proviennent de [coversv5.zip](https://github.com/cooldude2349/offline-games-downloader/blob/HEAD/coversv5.zip) du projet [offline-games-downloader](https://github.com/cooldude2349/offline-games-downloader). Les illustrations, titres et marques restent la propriété de leurs ayants droit. Polices Manrope et Barlow Condensed via Fontsource. Icônes Lucide.
 
-## Installation automatique depuis la version Windows 1.2
+## Installation Windows 2.0
 
-Le premier lancement récupère les cinq ZIP GitHub du pack Lite et des quatre extensions. Le dossier enregistré, ou le dossier offline à côté du lanceur, est prioritaire. Sinon, les jeux vont dans %LOCALAPPDATA%/games.offline.arcade/offline. Prévoir 7 Go libres. Le téléchargement utilise curl.exe de Windows 10/11 et le lecteur utilise [Wry](https://github.com/tauri-apps/wry) via Tauri et Microsoft Edge WebView2.
+La version complète contient les 352 fichiers. Extraire le ZIP entier et garder le dossier offline à côté de l’exécutable. Le fichier Console.html est une alternative pour ouvrir la bibliothèque dans le navigateur sans WebView2.
 
-Le manifeste src-tauri/packs.json contient pour chaque nom autorisé le numéro du pack, la taille et la somme SHA-256. Seuls les jeux absents sont installés. Les fichiers existants sont conservés. Pour réparer un fichier abîmé, le déplacer hors du dossier des jeux et relancer l’application. Une pause conserve les jeux installés. Un téléchargement de ZIP interrompu repart du début de ce ZIP.
+La version légère récupère les jeux absents un par un depuis GitHub avec ureq. Les fichiers sont vérifiés par taille et somme SHA-256 avant installation. Un dossier complet situé à côté du lanceur prend la priorité sur un ancien dossier enregistré. Sinon, le chemin enregistré reste actif tant qu’il existe. Par défaut, les téléchargements vont dans %LOCALAPPDATA%/games.offline.arcade/offline. Le catalogue complet occupe environ 5,7 Go décompressé. Mettre en pause conserve les jeux déjà installés. Pour réinstaller un fichier endommagé, le déplacer hors du dossier des jeux et relancer le téléchargement.
+
+Le lecteur natif utilise [Wry](https://github.com/tauri-apps/wry) via Tauri et Microsoft Edge WebView2. Les données de sauvegarde sont propres au mode de lecture. Les flèches et Entrée ou la croix directionnelle et A permettent de sélectionner et lancer un jeu. Utiliser F ou Y pour les favoris.

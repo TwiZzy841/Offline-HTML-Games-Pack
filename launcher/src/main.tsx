@@ -1,689 +1,654 @@
-import Installer from './Installer'
-import { useEffect, useRef, useState, useMemo, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, Component, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { gsap } from 'gsap'
+import { invoke } from '@tauri-apps/api/core'
+import { listen } from '@tauri-apps/api/event'
 import {
-  LibraryBig,
   Heart,
-  History,
   Search,
   Settings,
-  X,
+  Download,
   Play,
   Shuffle,
-  ChevronLeft,
   ChevronRight,
-  LayoutGrid,
-  List,
-  ArrowDownWideNarrow,
-  ChevronDown,
-  Joystick,
-  Swords,
-  Gamepad2,
-  Car,
-  Trophy,
-  Puzzle,
-  Footprints,
-  Users,
-  Ghost,
-  Blocks,
-  Music,
-  Brain,
-  MousePointerClick,
-  Factory,
-  Castle,
+  ChevronLeft,
   FolderOpen,
-  Check,
-  Sparkles,
+  Pause,
+  X,
+  Gamepad2,
+  CircleCheck,
+  Orbit,
+  Maximize2,
+  Minimize2,
   RotateCw,
   SlidersHorizontal,
 } from 'lucide-react'
-import '@fontsource/barlow-condensed/latin-800-italic.css'
-import './style.css'
-import Player, { type Session } from './Player'
-import { invoke } from '@tauri-apps/api/core'
-import Cartridge from './Cartridge'
-import Backups from './Backups'
 import {
-  art,
   games,
-  native,
-  star,
-  play,
-  chooseFolder,
-  read,
-  save,
+  art,
   loadLibrary,
   blank,
-  compare,
   normalize,
+  read,
+  save,
+  native,
+  chooseFolder,
+  star,
+  play,
   type Game,
 } from './library'
-import logo from '../icon.svg?inline'
+import Cartridge from './Cartridge'
+import Backups from './Backups'
+import '@fontsource/barlow-condensed/latin-800-italic.css'
+import './style.css'
 
-const tabs = ['Bibliothèque', 'Favoris', 'Récents']
-const tabIcons = [LibraryBig, Heart, History]
-const genres = [
-  ['Tous', LayoutGrid],
-  ['Arcade', Joystick],
-  ['Action', Swords],
-  ['Courses', Car],
-  ['Sport', Trophy],
-  ['Aventure', Footprints],
-  ['Casse-têtes', Puzzle],
-  ['Horreur', Ghost],
-  ['Sandbox', Blocks],
-  ['Simulation', Factory],
-  ['Stratégie', Castle],
-  ['Multijoueurs', Users],
-  ['Rythme', Music],
-  ['Quiz', Brain],
-  ['Idle', MousePointerClick],
-] as const
-const randomIndex = (size: number, except: number) =>
-  (except + 1 + Math.floor(Math.random() * (size - 1))) % size
-
+class SafeArt extends Component<{ children: ReactNode; cover: string }> {
+  state = { broken: false }
+  static getDerivedStateFromError() {
+    return { broken: true }
+  }
+  render() {
+    return this.state.broken ? (
+      <img src={this.props.cover} className="still" />
+    ) : (
+      this.props.children
+    )
+  }
+}
+const tabs = ['Jeux', 'Favoris', 'Récents', 'Installés']
+const label = (n: number) => n + ' jeu' + (n > 1 ? 'x' : '')
+const genres = [...new Set(games.map((g) => g.genre))].sort()
 function App() {
-  const [tab, setTab] = useState(0)
-  const [query, setQuery] = useState('')
-  const [genre, setGenre] = useState('Tous')
-  const [sort, setSort] = useState(0)
-  const [list, setList] = useState(() => read('list', false))
-  const [motion, setMotion] = useState(() =>
-    read('motion', !matchMedia('(prefers-reduced-motion: reduce)').matches),
-  )
-  const [session, setSession] = useState<Session | null>(null)
-  const [onlyLocal, setOnlyLocal] = useState(false)
   const [lib, setLib] = useState(blank)
   const [ready, setReady] = useState(!native)
-  const [pick, setPick] = useState('')
-  const [notice, setNotice] = useState('')
-  const [problem, setProblem] = useState('')
-  const [configOpen, setConfigOpen] = useState(false)
-  const [edges, setEdges] = useState({ left: false, right: false })
-  const search = useRef<HTMLInputElement>(null)
-  const settings = useRef<HTMLDialogElement>(null)
-  const chips = useRef<HTMLDivElement>(null)
-  const hero = useRef<HTMLDivElement>(null)
-  const playButton = useRef<HTMLButtonElement>(null)
-  const installed = useMemo(() => new Set(lib.installed), [lib.installed])
-  const favorites = useMemo(() => new Set(lib.favorites), [lib.favorites])
-  const visible = useMemo(() => {
-    const term = normalize(query)
-    const result = games.filter(
-      (g) =>
-        (tab === 0 ||
-          (tab === 1 ? favorites.has(g.file) : lib.recent.includes(g.file))) &&
-        (!onlyLocal || installed.has(g.file)) &&
-        (genre === 'Tous' ||
-          g.genre.toLowerCase().includes(genre.toLowerCase())) &&
-        (normalize(g.title).includes(term) ||
-          normalize(g.file.replace(/\.html?$/, '')).includes(term)),
+  const [tab, go] = useState(0)
+  const [query, search] = useState('')
+  const [genre, filter] = useState('')
+  const [pick, select] = useState('')
+  const [panel, setPanel] = useState('')
+  const [notice, info] = useState('')
+  const [working, busy] = useState(false)
+  const [progress, report] = useState('')
+  const [direct, mode] = useState(() => read('direct', false))
+  const [motion, animate] = useState(() =>
+    read('motion', !matchMedia('(prefers-reduced-motion: reduce)').matches),
+  )
+  const [full, setFull] = useState(false)
+  const [clock, time] = useState(new Date())
+  const [playing, setPlaying] = useState('')
+  const rail = useRef<HTMLDivElement>(null)
+  const modal = useRef<HTMLDialogElement>(null)
+  const running = useRef(false)
+  const launching = useRef(false)
+  const installed = (g: Game) => !native || lib.installed.includes(g.file)
+  const favorite = (g: Game) => lib.favorites.includes(g.file)
+  const shown = games.filter(
+    (g) =>
+      (!genre || g.genre === genre) &&
+      normalize(g.title + ' ' + g.file).includes(normalize(query)) &&
+      [true, favorite(g), lib.recent.includes(g.file), installed(g)][tab],
+  )
+  if (tab === 2)
+    shown.sort(
+      (a, b) => lib.recent.indexOf(a.file) - lib.recent.indexOf(b.file),
     )
-    if (sort)
-      result.sort((a, b) => (sort === 1 ? compare(a, b) : compare(b, a)))
-    else if (tab === 2)
-      result.sort(
-        (a, b) => lib.recent.indexOf(a.file) - lib.recent.indexOf(b.file),
-      )
-    return result
-  }, [tab, query, genre, sort, onlyLocal, installed, favorites, lib.recent])
   const index = Math.max(
     0,
-    visible.findIndex((g) => g.file === pick),
+    shown.findIndex((g) => g.file === pick),
   )
-  const current = visible[index]
-  const scroll = () =>
-    window.scrollTo({ top: 0, behavior: motion ? 'smooth' : 'instant' })
-  function show(game: Game, focus = false) {
-    setPick(game.file)
-    if (focus) {
-      scroll()
-      playButton.current?.focus({ preventScroll: true })
-    }
+  const game = shown[index]
+  const total = lib.installed.length
+  function change(delta: number) {
+    if (shown.length)
+      select(shown[(index + delta + shown.length) % shown.length].file)
   }
-  function step(delta: number) {
-    if (current)
-      show(visible[(index + delta + visible.length) % visible.length])
+  function reset(n: number) {
+    go(n)
+    search('')
+    filter('')
+    select('')
+    setPanel('')
   }
-  function reset(next = tab) {
-    setTab(next)
-    setGenre('Tous')
-    setQuery('')
-    setPick('')
-    setSort(0)
-    if (
-      next === tab &&
-      (genre !== 'Tous' || query || onlyLocal) &&
-      !visible.length
-    )
-      setOnlyLocal(false)
-    chips.current?.scrollTo(0, 0)
-    scroll()
+  function error(e: unknown) {
+    info(String(e))
+    setPanel('')
   }
-  function refresh() {
-    loadLibrary()
-      .then((data) => {
-        setOnlyLocal(
-          native &&
-            data.installed.length > 0 &&
-            data.installed.length < games.length,
-        )
-        setLib(data)
-        setReady(true)
-        setProblem('')
-      })
-      .catch((e) => {
-        setNotice(String(e))
-        setProblem(String(e))
-      })
-  }
-  async function folder() {
+  async function refresh() {
     try {
-      const data = await chooseFolder()
-      if (data) {
-        setOnlyLocal(
-          native &&
-            data.installed.length > 0 &&
-            data.installed.length < games.length,
-        )
-        setLib(data)
-        setReady(true)
-        setProblem('')
-      }
+      const data = await loadLibrary()
+      setLib(data)
+      setReady(true)
+      return data
     } catch (e) {
-      setProblem(String(e))
+      error(e)
     }
   }
-  function remember(key: 'favorites' | 'recent', values: string[]) {
-    setLib((old) => ({ ...old, [key]: values }))
-    if (!native && !save(key, values))
-      setNotice('Stockage local bloqué. Modifications temporaires.')
-  }
-  async function favorite(g: Game) {
-    const file = g.file,
-      on = !favorites.has(file)
+  async function install(file?: string) {
+    if (running.current) return
+    running.current = true
+    busy(true)
+    info('')
+    report('Connexion à GitHub…')
+    save('paused', false)
     try {
-      if (native) await star(file, on)
-      remember(
-        'favorites',
-        on ? [file, ...lib.favorites] : lib.favorites.filter((f) => f !== file),
-      )
+      await invoke('install', { file: file ?? null })
+      report('')
+      info(file ? 'Jeu installé. Tu peux jouer.' : 'Bibliothèque à jour.')
     } catch (e) {
-      setNotice(String(e))
+      report('')
+      info(String(e))
+    } finally {
+      running.current = false
+      busy(false)
+      await refresh()
     }
   }
-  async function launch() {
-    if (!current || !ready) return
+  async function toggle(g: Game) {
     try {
-      if (native && !installed.has(current.file)) {
-        setProblem('Fichier introuvable — ' + current.file)
-        settings.current?.showModal()
-        return
-      }
-      const url = await play(current.file)
-      if (url) setSession({ url, title: current.title })
-      remember('recent', [
-        current.file,
-        ...lib.recent.filter((f) => f !== current.file),
-      ])
+      const on = !favorite(g)
+      if (native) await star(g.file, on)
+      const favorites = on
+        ? [g.file, ...lib.favorites]
+        : lib.favorites.filter((f) => f !== g.file)
+      if (!native) save('favorites', favorites)
+      setLib((old) => ({ ...old, favorites }))
     } catch (e) {
-      setProblem(String(e))
-      settings.current?.showModal()
+      error(e)
     }
   }
-  function measure() {
-    const el = chips.current!
-    setEdges({
-      left: el.scrollLeft > 2,
-      right: el.scrollLeft + el.clientWidth < el.scrollWidth - 2,
-    })
+  async function start(g: Game) {
+    if (!g || playing || launching.current || !ready) return
+    if (!installed(g)) {
+      if (working) setPanel('downloads')
+      else install(g.file)
+      return
+    }
+    launching.current = true
+    info('')
+    try {
+      await play(g.file, direct)
+      if (native) setPlaying(g.title)
+      const recent = [g.file, ...lib.recent.filter((f) => f !== g.file)]
+      if (!native) save('recent', recent)
+      setLib((old) => ({ ...old, recent }))
+    } catch (e) {
+      error(String(e) + ' · Essaie l’autre mode de lecture dans les réglages.')
+    } finally {
+      launching.current = false
+    }
   }
   useEffect(() => {
-    refresh()
-    const ro = new ResizeObserver(measure)
-    ro.observe(chips.current!)
-    document.fonts.ready.then(measure)
-    return () => ro.disconnect()
+    let alive = true
+    const stop = native
+      ? [
+          listen<string>('install-progress', (e) => report(e.payload)),
+          listen<string>('pack-ready', (e) =>
+            setLib((old) =>
+              old.installed.includes(e.payload)
+                ? old
+                : { ...old, installed: [...old.installed, e.payload] },
+            ),
+          ),
+        ]
+      : []
+    refresh().then((data) => {
+      if (
+        alive &&
+        native &&
+        data &&
+        data.installed.length < games.length &&
+        !read('paused', false)
+      )
+        install()
+    })
+    const timer = setInterval(() => time(new Date()), 15000)
+    const screen = () => setFull(!!document.fullscreenElement)
+    document.addEventListener('fullscreenchange', screen)
+    return () => {
+      alive = false
+      clearInterval(timer)
+      document.removeEventListener('fullscreenchange', screen)
+      stop.forEach((p) => p.then((f) => f()).catch(() => {}))
+    }
   }, [])
   useEffect(() => {
-    if (!notice) return
-    const timeout = setTimeout(() => setNotice(''), 3700)
-    return () => clearTimeout(timeout)
-  }, [notice])
-  useEffect(() => {
-    if (!motion || !hero.current) return
-    const anim = gsap.fromTo(
-      hero.current,
-      { opacity: 0.35, x: -10 },
-      { opacity: 1, x: 0, duration: 0.32, clearProps: 'all' },
+    if (!playing) return
+    const timer = setInterval(
+      () =>
+        invoke<boolean>('game_active')
+          .then((active) => {
+            if (!active) setPlaying('')
+          })
+          .catch(() => setPlaying('')),
+      850,
     )
-    return () => {
-      anim.kill()
-    }
-  }, [current, motion])
+    return () => clearInterval(timer)
+  }, [playing])
   useEffect(() => {
-    function key(e: KeyboardEvent) {
-      if (
-        session ||
-        settings.current?.open ||
-        e.altKey ||
-        e.ctrlKey ||
-        e.metaKey
-      )
-        return
-      if (e.key === 'Escape') {
-        setQuery('')
-        search.current?.blur()
-        return
-      }
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLSelectElement
-      )
-        return
-      if (e.key === '/') {
+    if (panel) modal.current?.showModal()
+    else modal.current?.close()
+  }, [panel])
+  useEffect(() => {
+    const el = rail.current
+    if (el)
+      el.scrollTo({
+        left: Math.max(
+          0,
+          (el.children[index] as HTMLElement)?.offsetLeft - el.offsetLeft - 8,
+        ),
+        behavior: motion ? 'smooth' : 'instant',
+      })
+  }, [game?.file, index, motion])
+  const input = useRef<(key: string) => void>(() => {})
+  input.current = (key) => {
+    if (key === 'Escape') {
+      setPanel('')
+      return
+    }
+    if (panel || playing) return
+    if (key === 'ArrowRight') change(1)
+    if (key === 'ArrowLeft') change(-1)
+    if (key === 'Enter' && game) start(game)
+    if (key === '/' || key === 'ArrowDown') setPanel('library')
+    if (key === 'f' && game) toggle(game)
+    if (key === 'next') reset((tab + 1) % tabs.length)
+    if (key === 'prev') reset((tab + tabs.length - 1) % tabs.length)
+  }
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || modal.current?.open) return
+      if (e.key === 'Enter' && e.target instanceof HTMLButtonElement) return
+      if (['ArrowRight', 'ArrowLeft', 'ArrowDown', '/'].includes(e.key))
         e.preventDefault()
-        search.current?.focus()
-      }
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        step(e.key === 'ArrowRight' ? 1 : -1)
-        scroll()
-      }
-      if (e.key === 'Enter' && e.target === document.body) launch()
+      input.current(e.key)
     }
     window.addEventListener('keydown', key)
-    return () => window.removeEventListener('keydown', key)
-  })
-  function heart(g: Game) {
-    const on = favorites.has(g.file)
-    const text =
-      (on ? 'Retirer des favoris — ' : 'Ajouter aux favoris — ') + g.title
-    return (
-      <button
-        className="heart"
-        disabled={!ready}
-        aria-pressed={on}
-        title={text}
-        aria-label={text}
-        onClick={() => favorite(g)}
-      >
-        <Heart fill={on ? 'currentColor' : 'none'} />
-      </button>
-    )
-  }
-  const title = current?.title ?? ''
-  const count = visible.length
-  const dotsStart = Math.max(0, Math.min(index - 2, count - 5))
-  const activeFilter = query || genre !== 'Tous' || onlyLocal
+    let last = ''
+    const poll = setInterval(() => {
+      if (!document.hasFocus()) return
+      const pad = navigator.getGamepads?.().find(Boolean)
+      if (!pad) return
+      const b = (i: number) => pad.buttons[i]?.pressed
+      const k =
+        b(14) || pad.axes[0] < -0.6
+          ? 'ArrowLeft'
+          : b(15) || pad.axes[0] > 0.6
+            ? 'ArrowRight'
+            : b(0)
+              ? 'Enter'
+              : b(1)
+                ? 'Escape'
+                : b(3)
+                  ? 'f'
+                  : b(4)
+                    ? 'prev'
+                    : b(5)
+                      ? 'next'
+                      : ''
+      if (k && last !== k) input.current(k)
+      last = k
+    }, 80)
+    return () => {
+      clearInterval(poll)
+      window.removeEventListener('keydown', key)
+    }
+  }, [])
+  const playingNow = game && installed(game)
   return (
-    <>
-      {session && (
-        <Player
-          session={session}
-          close={() => {
-            setSession(null)
-            invoke('close_game').catch((e) => setNotice(String(e)))
-          }}
-        />
-      )}
+    <main className={motion ? '' : 'reduced'}>
       <header>
-        <div className="shell bar">
-          <button
-            className="brand"
-            onClick={() => reset(0)}
-            aria-label="Offline Arcade 3D, accueil"
-          >
-            <img src={logo} alt="" />
-            ARCADE<span>3D</span>
-          </button>
-          <nav>
-            {tabs.map((name, i) => {
-              const Icon = tabIcons[i]
-              return (
-                <button
-                  key={name}
-                  aria-current={tab === i ? 'page' : undefined}
-                  onClick={() => reset(i)}
-                >
-                  <Icon />
-                  {name}
-                </button>
-              )
-            })}
-          </nav>
-          <div className="tools">
-            <label className="search">
-              <Search />
-              <input
-                ref={search}
-                type="text"
-                aria-label="Rechercher un jeu"
-                placeholder="Rechercher un jeu…"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value)
-                  setPick('')
-                  window.scrollTo(0, 0)
-                }}
-              />
-              {query ? (
-                <button aria-label="Effacer" onClick={() => setQuery('')}>
-                  <X />
-                </button>
-              ) : (
-                <kbd>/</kbd>
-              )}
-            </label>
-            <button
-              className="settings"
-              title="Réglages"
-              aria-label="Réglages"
-              onClick={() => {
-                setProblem('')
-                settings.current?.showModal()
-              }}
-            >
-              <Settings />
+        <div className="brand">
+          <Orbit />
+          ARCADE
+        </div>
+        <nav>
+          {tabs.map((t, i) => (
+            <button key={t} aria-current={tab === i} onClick={() => reset(i)}>
+              {t}
             </button>
-          </div>
+          ))}
+        </nav>
+        <div className="utilities">
+          <button title="Rechercher un jeu" onClick={() => setPanel('library')}>
+            <Search />
+          </button>
+          {native && (
+            <button
+              title="Téléchargements"
+              className={working ? 'pulse' : ''}
+              onClick={() => setPanel('downloads')}
+            >
+              <Download />
+            </button>
+          )}
+          <button title="Réglages" onClick={() => setPanel('settings')}>
+            <Settings />
+          </button>
+          <button
+            title="Plein écran"
+            onClick={() => {
+              ;(full
+                ? document.exitFullscreen()
+                : document.documentElement.requestFullscreen()
+              ).catch(error)
+            }}
+          >
+            {full ? <Minimize2 /> : <Maximize2 />}
+          </button>
+          <time>
+            {clock.toLocaleTimeString('fr-FR', {
+              hour: '2-digit',
+              minute: '2-digit',
+            })}
+          </time>
         </div>
       </header>
-      <main className="shell">
-        {native && ready && (
-          <Installer count={installed.size} refresh={refresh} />
-        )}
-        {current && (
-          <section className="hero" aria-label="Jeu sélectionné">
-            <div className="intro">
-              <div className="eyebrow">
-                <Sparkles fill="currentColor" />
-                {!pick && !activeFilter && tab === 0 && sort === 0
-                  ? 'À la une'
-                  : 'Sélection'}
-              </div>
-              <div ref={hero} aria-live="polite">
-                <h1
-                  style={
-                    {
-                      '--size':
-                        title.length > 28
-                          ? '3.5'
-                          : title.length > 17
-                            ? '4.2'
-                            : title.length > 11
-                              ? '5.2'
-                              : '7.5',
-                    } as CSSProperties
-                  }
+      {notice && (
+        <button className="notice" role="status" onClick={() => info('')}>
+          {notice}
+          <X />
+        </button>
+      )}
+      {game ? (
+        <>
+          <section className="shelf">
+            <div className="rail" ref={rail}>
+              {shown.map((g) => (
+                <button
+                  key={g.file}
+                  tabIndex={g === game ? 0 : -1}
+                  className={g === game ? 'selected' : ''}
+                  aria-label={g.title}
+                  title={g.title}
+                  onClick={(e) => {
+                    e.currentTarget.blur()
+                    if (g === game) start(g)
+                    else select(g.file)
+                  }}
                 >
-                  {title}
-                </h1>
-                <div className="meta">
-                  <Gamepad2 />
-                  {current.genre}
-                </div>
+                  <img src={art(g)} alt="" loading="lazy" />
+                  {favorite(g) && <Heart fill="white" />}
+                </button>
+              ))}
+            </div>
+            <button
+              className="all"
+              title="Toute la collection"
+              onClick={() => setPanel('library')}
+            >
+              <SlidersHorizontal />
+            </button>
+          </section>
+          <section className="hero">
+            <div className="copy" key={game.file}>
+              <div className="category">
+                <Gamepad2 />
+                {game.genre}
+              </div>
+              <h1
+                className={
+                  game.title.length > 24
+                    ? 'long'
+                    : game.title.length > 12
+                      ? 'medium'
+                      : ''
+                }
+              >
+                {game.title}
+              </h1>
+              <div className="state">
+                {playingNow ? (
+                  <>
+                    <CircleCheck />
+                    Disponible hors ligne
+                  </>
+                ) : (
+                  <>
+                    <Download />À installer
+                  </>
+                )}
               </div>
               <div className="actions">
                 <button
-                  className="primary"
-                  ref={playButton}
-                  disabled={!ready}
-                  onClick={launch}
+                  className="play"
+                  disabled={!ready || !!playing}
+                  onClick={() => start(game)}
                 >
-                  <Play fill="currentColor" />
-                  Jouer
+                  {playingNow ? <Play fill="currentColor" /> : <Download />}
+                  {playing
+                    ? 'En cours'
+                    : playingNow
+                      ? 'Jouer'
+                      : working
+                        ? 'Téléchargements'
+                        : 'Installer'}
                 </button>
-                {heart(current)}
                 <button
-                  disabled={count < 2}
-                  onClick={() => show(visible[randomIndex(count, index)])}
+                  title="Favori"
+                  aria-pressed={favorite(game)}
+                  onClick={() => toggle(game)}
+                >
+                  <Heart fill={favorite(game) ? 'currentColor' : 'none'} />
+                </button>
+                <button
                   title="Jeu au hasard"
-                  aria-label="Jeu au hasard"
+                  onClick={() =>
+                    change(1 + Math.floor(Math.random() * (shown.length - 1)))
+                  }
                 >
                   <Shuffle />
                 </button>
               </div>
             </div>
-            {!session && <Cartridge cover={art(current)} motion={motion} />}
-            {count > 1 && (
-              <>
-                <div className="dots">
-                  {visible.slice(dotsStart, dotsStart + 5).map((g) => (
-                    <button
-                      key={g.file}
-                      aria-label={g.title}
-                      title={g.title}
-                      aria-pressed={g === current}
-                      onClick={() => show(g)}
-                    />
-                  ))}
-                </div>
-                <div className="pager">
-                  <button onClick={() => step(-1)} aria-label="Jeu précédent">
-                    <ChevronLeft />
-                  </button>
-                  <button onClick={() => step(1)} aria-label="Jeu suivant">
-                    <ChevronRight />
-                  </button>
-                </div>
-              </>
+            {!playing && (
+              <SafeArt cover={art(game)}>
+                <Cartridge cover={art(game)} motion={motion} />
+              </SafeArt>
             )}
           </section>
-        )}
-        <div className="heading">
-          <h2>
-            {query ? 'Résultats' : tab === 0 ? 'Tous les jeux' : tabs[tab]}
-            <span>{count}</span>
-          </h2>
-          <div className="order">
-            <label>
-              <ArrowDownWideNarrow />
-              <select
-                aria-label="Trier les jeux"
-                value={sort}
-                onChange={(e) => {
-                  setSort(+e.target.value)
-                  setPick('')
-                }}
-              >
-                <option value="0">
-                  {tab === 2 ? 'Derniers joués' : 'Sélection'}
-                </option>
-                <option value="1">De A à Z</option>
-                <option value="2">De Z à A</option>
-              </select>
-              <ChevronDown />
-            </label>
-            <div className="views">
-              {[LayoutGrid, List].map((Icon, i) => (
-                <button
-                  key={i}
-                  aria-label={i ? 'Liste' : 'Grille'}
-                  aria-pressed={list === !!i}
-                  onClick={() => {
-                    setList(!!i)
-                    save('list', !!i)
-                  }}
-                >
-                  <Icon />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="filters">
-          <div className="chips" ref={chips} onScroll={measure}>
-            {genres.map(([name, Icon]) => (
-              <button
-                key={name}
-                aria-pressed={genre === name}
-                onClick={(e) => {
-                  setGenre(name)
-                  setPick('')
-                  e.currentTarget.scrollIntoView({
-                    block: 'nearest',
-                    inline: 'nearest',
-                    behavior: motion ? 'smooth' : 'instant',
-                  })
-                }}
-              >
-                <Icon />
-                {name}
+          <footer>
+            <div className="step">
+              <button title="Précédent" onClick={() => change(-1)}>
+                <ChevronLeft />
               </button>
-            ))}
-          </div>
-          {[-1, 1].map(
-            (n) =>
-              (n < 0 ? edges.left : edges.right) && (
-                <div key={n} className={n < 0 ? 'edge left' : 'edge'}>
-                  <button
-                    aria-label={n < 0 ? 'Genres précédents' : 'Genres suivants'}
-                    onClick={() =>
-                      chips.current?.scrollBy({
-                        left: n * chips.current.clientWidth * 0.68,
-                        behavior: motion ? 'smooth' : 'instant',
-                      })
-                    }
-                  >
-                    {n < 0 ? <ChevronLeft /> : <ChevronRight />}
-                  </button>
-                </div>
-              ),
-          )}
-        </div>
-        {count ? (
-          <div className={list ? 'cards rows' : 'cards'}>
-            {visible.map((g) => (
-              <article key={g.file}>
-                <button
-                  className="tile"
-                  onClick={() => show(g, true)}
-                  aria-pressed={current === g}
-                >
-                  <div className="art">
-                    <img loading="lazy" decoding="async" alt="" src={art(g)} />
-                  </div>
-                  <div className="info">
-                    <strong>{g.title}</strong>
-                    <small>{g.genre}</small>
-                  </div>
-                </button>
-                {heart(g)}
-              </article>
-            ))}
-          </div>
-        ) : (
-          <section className="empty">
-            {activeFilter ? <Search /> : tab === 1 ? <Heart /> : <History />}
-            <h3>
-              {activeFilter
-                ? 'Aucun jeu trouvé'
-                : tab === 1
-                  ? 'Aucun favori pour le moment'
-                  : 'Aucun jeu récent'}
-            </h3>
-            <p>
-              {activeFilter
-                ? 'Essaie un autre titre ou une autre catégorie.'
-                : tab === 1
-                  ? 'Clique sur un cœur pour retrouver un jeu ici.'
-                  : 'Lance un jeu pour le retrouver ici.'}
-            </p>
-            <button onClick={() => reset(activeFilter ? tab : 0)}>
-              {activeFilter ? 'Effacer les filtres' : 'Voir la bibliothèque'}
+              <button title="Suivant" onClick={() => change(1)}>
+                <ChevronRight />
+              </button>
+              <span>
+                {String(index + 1).padStart(2, '0')} <em>/ {shown.length}</em>
+              </span>
+            </div>
+            {working && (
+              <button
+                className="progress"
+                onClick={() => setPanel('downloads')}
+              >
+                <Download />
+                {progress} · {total}/352
+              </button>
+            )}
+            <button className="collection" onClick={() => setPanel('library')}>
+              Collection <span>{label(shown.length)}</span>
+              <ChevronRight />
             </button>
-          </section>
-        )}
-      </main>
+          </footer>
+        </>
+      ) : (
+        <div className="empty">
+          <h2>
+            {genre || query
+              ? 'Aucun résultat'
+              : tab === 1
+                ? 'Aucun favori'
+                : tab === 2
+                  ? 'Aucune partie récente'
+                  : 'Aucun jeu installé'}
+          </h2>
+          <button className="play" onClick={() => reset(0)}>
+            Voir les jeux
+          </button>
+        </div>
+      )}
       <dialog
-        ref={settings}
-        onToggle={(e) => setConfigOpen(e.currentTarget.open)}
+        ref={modal}
+        onCancel={() => setPanel('')}
         onClick={(e) => {
-          if (e.target === settings.current) settings.current.close()
+          if (e.target === modal.current) setPanel('')
         }}
       >
-        <div className="modal">
-          <h2>
-            <SlidersHorizontal />
-            Réglages
-            <button
-              aria-label="Fermer"
-              onClick={() => settings.current?.close()}
-            >
+        <div className="inside">
+          <div className="top">
+            <h2>
+              {panel === 'library'
+                ? 'Collection'
+                : panel === 'downloads'
+                  ? 'Téléchargements'
+                  : 'Réglages'}
+            </h2>
+            <button onClick={() => setPanel('')} title="Fermer">
               <X />
             </button>
-          </h2>
-          {problem && <p role="alert">{problem}</p>}
-          <h3>Dossier des jeux</h3>
-          {native ? (
+          </div>
+          {panel === 'library' && (
             <>
-              <p>
-                {lib.folder ||
-                  'Choisis le dossier offline ou son dossier parent.'}
-              </p>
-              <p>
-                {installed.size} / {games.length} jeux détectés
-              </p>
-              <div className="folder">
-                <button onClick={folder}>
-                  <FolderOpen />
-                  Choisir un dossier
-                </button>
-                <button aria-label="Actualiser le dossier" onClick={refresh}>
-                  <RotateCw />
-                </button>
+              <div className="filters">
+                <input
+                  autoFocus
+                  placeholder="Rechercher un jeu…"
+                  value={query}
+                  onChange={(e) => search(e.target.value)}
+                />
+                <select
+                  aria-label="Genre"
+                  value={genre}
+                  onChange={(e) => filter(e.target.value)}
+                >
+                  <option value="">Tous les genres</option>
+                  {genres.map((g) => (
+                    <option key={g}>{g}</option>
+                  ))}
+                </select>
               </div>
+              <div className="grid">
+                {shown.map((g) => (
+                  <button
+                    key={g.file}
+                    onClick={() => {
+                      select(g.file)
+                      search('')
+                      setPanel('')
+                    }}
+                  >
+                    <img loading="lazy" src={art(g)} alt="" />
+                    {g.title}
+                  </button>
+                ))}
+              </div>
+              {!shown.length && <p>Aucun résultat dans cette sélection.</p>}
+            </>
+          )}
+          {panel === 'downloads' && (
+            <>
+              <h3>{total} / 352 jeux installés</h3>
+              <progress max={352} value={total} />
+              <p>
+                {progress ||
+                  'Les jeux déjà installés sont conservés. Une installation complète occupe environ 5,7 Go.'}
+              </p>
+              {total < 352 && (
+                <button
+                  onClick={() => {
+                    if (working) {
+                      save('paused', true)
+                      invoke('pause_install').catch(error)
+                    } else install()
+                  }}
+                >
+                  {working ? (
+                    <>
+                      <Pause />
+                      Pause
+                    </>
+                  ) : (
+                    <>
+                      <Download />
+                      Télécharger les jeux manquants
+                    </>
+                  )}
+                </button>
+              )}
+            </>
+          )}
+          {panel === 'settings' && (
+            <>
               <label>
                 <input
                   type="checkbox"
-                  checked={onlyLocal}
-                  onChange={(e) => {
-                    setOnlyLocal(e.target.checked)
-                    setPick('')
+                  checked={motion}
+                  onChange={() => {
+                    animate(!motion)
+                    save('motion', !motion)
                   }}
                 />
-                Afficher uniquement les jeux présents
+                Animations de la cartouche
               </label>
+              {native && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={direct}
+                    onChange={() => {
+                      mode(!direct)
+                      save('direct', !direct)
+                    }}
+                  />
+                  Mode de compatibilité · Ouvrir le fichier local directement
+                </label>
+              )}
+              <p>
+                Flèches pour naviguer, Entrée pour jouer, F pour les favoris.
+                Manette Xbox · croix directionnelle, A pour jouer, Y pour les
+                favoris et LB/RB pour les onglets.
+              </p>
             </>
-          ) : (
-            <p>
-              Place le sélecteur à côté du dossier <b>offline</b>. Les jeux
-              s’ouvrent dans un nouvel onglet. Ce navigateur conserve tes
-              favoris et ton historique localement.
-            </p>
           )}
-          <label>
-            <input
-              type="checkbox"
-              checked={motion}
-              onChange={(e) => {
-                setMotion(e.target.checked)
-                save('motion', e.target.checked)
-              }}
-            />
-            Animations de la cartouche
-          </label>
-          {native && configOpen && current && (
-            <Backups key={current.file} game={current} />
+          {native && panel !== 'library' && (
+            <>
+              <h3>Dossier des jeux</h3>
+              <p>
+                {lib.folder ||
+                  'Installation dans les données locales de Windows'}
+              </p>
+              <div className="folder">
+                <button
+                  disabled={working}
+                  onClick={async () => {
+                    try {
+                      const data = await chooseFolder()
+                      if (data) setLib(data)
+                    } catch (e) {
+                      error(e)
+                    }
+                  }}
+                >
+                  <FolderOpen />
+                  Choisir
+                </button>
+                <button onClick={refresh}>
+                  <RotateCw />
+                  Actualiser
+                </button>
+              </div>
+              {working && (
+                <small>
+                  Mets le téléchargement en pause pour changer de dossier.
+                </small>
+              )}
+            </>
           )}
-          <h3>Commandes</h3>
-          <p>
-            Flèches ← et → pour changer de jeu, / pour rechercher. Fais glisser
-            la cartouche pour la tourner en 3D.
-          </p>
-          <button className="primary" onClick={() => settings.current?.close()}>
-            <Check />
-            Terminé
-          </button>
+          {native && panel === 'settings' && game && <Backups game={game} />}
         </div>
       </dialog>
-      {notice && (
-        <div className="toast" role="status">
-          {notice}
-        </div>
-      )}
-    </>
+    </main>
   )
 }
 createRoot(document.getElementById('root')!).render(<App />)

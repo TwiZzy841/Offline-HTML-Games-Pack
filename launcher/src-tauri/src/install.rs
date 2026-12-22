@@ -5,18 +5,12 @@ use std::{
     fs,
     io::{Read, Write},
     path::Path,
-    process::Command,
     sync::atomic::{AtomicBool, Ordering},
+    time::Duration,
 };
 use tauri::{Emitter, Manager};
 
-const PACKS: [&str; 5] = [
-    "arcade-lite-v1.0.0",
-    "arcade-pack-1.0-1",
-    "arcade-pack-1.0-2",
-    "arcade-pack-1.0-3",
-    "arcade-pack-1.0-4",
-];
+type Catalog = BTreeMap<String, (usize, u64, String)>;
 static RUNNING: AtomicBool = AtomicBool::new(false);
 static CANCEL: AtomicBool = AtomicBool::new(false);
 struct Guard;
@@ -32,31 +26,38 @@ pub fn pause_install() {
 }
 fn check() -> Outcome<()> {
     if CANCEL.load(Ordering::Acquire) {
-        Err("Installation en pause".into())
+        Err("Téléchargements en pause".into())
     } else {
         Ok(())
     }
 }
 
 #[tauri::command]
-pub async fn install(app: tauri::AppHandle) -> Outcome<()> {
+pub async fn install(app: tauri::AppHandle, file: Option<String>) -> Outcome<()> {
     if RUNNING.swap(true, Ordering::AcqRel) {
-        return Err("Installation déjà en cours".into());
+        return Err("Téléchargement en cours".into());
     }
     CANCEL.store(false, Ordering::Release);
     tauri::async_runtime::spawn_blocking(move || {
         let _guard = Guard;
-        run(app)
+        run(app, file)
     })
     .await
     .map_err(error)?
 }
-fn run(app: tauri::AppHandle) -> Outcome<()> {
+fn run(app: tauri::AppHandle, file: Option<String>) -> Outcome<()> {
     let lib = app.state::<Library>();
-    let base = app.path().app_local_data_dir().map_err(error)?;
+    if let Some(name) = &file {
+        lib.contains(name)?;
+    }
     let folder = {
         let db = lib.db.lock().map_err(error)?;
-        let dest = lib.folder(&db)?.unwrap_or_else(|| base.join("offline"));
+        let dest = lib.folder(&db)?.unwrap_or(
+            app.path()
+                .app_local_data_dir()
+                .map_err(error)?
+                .join("offline"),
+        );
         fs::create_dir_all(&dest).map_err(error)?;
         db.execute(
             "INSERT OR REPLACE INTO config VALUES(1,?1)",
@@ -65,139 +66,86 @@ fn run(app: tauri::AppHandle) -> Outcome<()> {
         .map_err(error)?;
         dest
     };
-    let manifest: BTreeMap<String, (usize, u64, String)> =
-        serde_json::from_str(include_str!("../packs.json")).map_err(error)?;
-    let progress = |s: String| {
-        let _ = app.emit_to("main", "install-progress", s);
-    };
-    let cache = base.join("packs");
-    fs::create_dir_all(&cache).map_err(error)?;
-    for (idx, tag) in PACKS.iter().enumerate() {
+    let manifest: Catalog = serde_json::from_str(include_str!("../packs.json")).map_err(error)?;
+    let agent = ureq::Agent::config_builder()
+        .tls_config(ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build())
+        .timeout_connect(Some(Duration::from_secs(15)))
+        .timeout_per_read(Some(Duration::from_secs(30)))
+        .timeout_global(Some(Duration::from_secs(600)))
+        .build()
+        .new_agent();
+    let mut names: Vec<_> = manifest
+        .keys()
+        .filter(|n| file.as_ref().is_none_or(|f| f == *n) && !folder.join(n).is_file())
+        .collect();
+    names.sort_by_key(|n| {
+        (
+            n.as_str() != "polytrack.html",
+            manifest[*n].0,
+            manifest[*n].1,
+        )
+    });
+    let mut failures = 0;
+    let mut consecutive = 0;
+    let mut last = String::new();
+    for name in names {
         check()?;
-        let missing: Vec<_> = manifest
-            .iter()
-            .filter(|(name, (pack, _, _))| *pack == idx && !folder.join(name).is_file())
-            .collect();
-        if missing.is_empty() {
-            continue;
-        }
-        let label = format!("Pack {}/5", idx + 1);
-        let archive = cache.join(format!("{tag}.zip"));
-        let url = format!(
-            "https://github.com/TwiZzy841/Offline-HTML-Games-Pack/archive/refs/tags/{tag}.zip"
-        );
-        if !archive.is_file() {
-            let part = archive.with_extension("part");
-            if part.is_symlink() {
-                return Err("Cache invalide".into());
+        lib.contains(name)?;
+        let (_, size, hash) = &manifest[name];
+        let dest = folder.join(name);
+        let progress = |s: String| {
+            let _ = app.emit_to("main", "install-progress", s);
+        };
+        progress(format!("Connexion · {name}"));
+        let mut result = Ok(());
+        for root in ["https://raw.githubusercontent.com/TwiZzy841/Offline-HTML-Games-Pack/41e1c79ceef406a753145f819f594ba8d57a2fcc/offline/","https://raw.githubusercontent.com/TwiZzy841/Offline-HTML-Games-Pack/master/offline/"]{
+    check()?;
+    result=(||->Outcome<()>{
+     let mut response=agent.get(format!("{root}{name}")).call().map_err(error)?;
+     let mut body=response.body_mut().as_reader();
+     save(&dest,&mut body,*size,hash,|n|progress(format!("{} · {} %",name,n*100/size)))
+    })();
+    if result.is_ok(){break}
+   }
+        check()?;
+        match result {
+            Ok(()) => {
+                consecutive = 0;
+                let _ = app.emit_to("main", "pack-ready", name);
             }
-            #[cfg(not(windows))]
-            let mut curl = Command::new("curl");
-            #[cfg(windows)]
-            let mut curl;
-            #[cfg(windows)]
-            {
-                use std::os::windows::process::CommandExt;
-                curl = Command::new(
-                    std::path::PathBuf::from(
-                        std::env::var_os("SystemRoot").ok_or("Windows introuvable")?,
-                    )
-                    .join("System32/curl.exe"),
-                );
-                curl.creation_flags(0x08000000);
-            }
-            let mut child = curl
-                .args([
-                    "-q",
-                    "--fail",
-                    "--silent",
-                    "--location",
-                    "--proto",
-                    "=https",
-                    "--proto-redir",
-                    "=https",
-                    "--retry",
-                    "2",
-                    "--connect-timeout",
-                    "30",
-                    "--speed-limit",
-                    "1024",
-                    "--speed-time",
-                    "90",
-                    "--output",
-                ])
-                .arg(&part)
-                .arg(&url)
-                .spawn()
-                .map_err(|e| format!("Téléchargement impossible (curl) : {e}"))?;
-            loop {
-                if check().is_err() {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    let _ = fs::remove_file(&part);
-                    return Err("Installation en pause".into());
-                }
-                if let Some(status) = child.try_wait().map_err(error)? {
-                    if !status.success() {
-                        let _ = fs::remove_file(&part);
-                        return Err(format!("{label} · Échec du téléchargement GitHub ({status}). Vérifie la connexion et l’espace disponible."));
-                    }
+            Err(e) => {
+                failures += 1;
+                consecutive += 1;
+                last = format!("{name} · {e}");
+                if consecutive >= 3 {
                     break;
                 }
-                progress(format!(
-                    "{label} · Téléchargement GitHub · {} Mo",
-                    part.metadata().map(|m| m.len() / 1000000).unwrap_or(0)
-                ));
-                std::thread::sleep(std::time::Duration::from_millis(500));
             }
-            fs::rename(part, &archive).map_err(error)?;
         }
-        let result = (|| -> Outcome<()> {
-            let mut zip =
-                zip::ZipArchive::new(fs::File::open(&archive).map_err(error)?).map_err(error)?;
-            let root = zip
-                .by_index(0)
-                .map_err(error)?
-                .name()
-                .split('/')
-                .next()
-                .unwrap_or("")
-                .to_string();
-            for (n, (name, (_, size, hash))) in missing.iter().enumerate() {
-                check()?;
-                lib.contains(name)?;
-                progress(format!(
-                    "{label} · Installation {}/{} · {name}",
-                    n + 1,
-                    missing.len()
-                ));
-                let mut entry = zip
-                    .by_name(&format!("{root}/offline/{name}"))
-                    .map_err(error)?;
-                if entry.size() != *size {
-                    return Err(format!("Taille incorrecte pour {name}"));
-                }
-                save(&folder.join(name), &mut entry, *size, hash)?;
-            }
-            Ok(())
-        })();
-        if !CANCEL.load(Ordering::Acquire) {
-            let _ = fs::remove_file(archive);
-        }
-        result?;
-        let _ = app.emit_to("main", "pack-ready", idx);
     }
-    Ok(())
+    if failures > 0 {
+        Err(format!("Échec de téléchargement · {last}"))
+    } else {
+        Ok(())
+    }
 }
 
-fn save(dest: &Path, source: &mut impl Read, size: u64, hash: &str) -> Outcome<()> {
-    let temp = dest.with_extension(format!("{}.partial", std::process::id()));
+fn save(
+    dest: &Path,
+    source: &mut impl Read,
+    size: u64,
+    hash: &str,
+    report: impl Fn(u64),
+) -> Outcome<()> {
+    let temp = dest.with_extension(format!("{}.partial", getrandom::u64().map_err(error)?));
     let mut out = fs::File::create_new(&temp).map_err(error)?;
     let result = (|| -> Outcome<()> {
         let mut digest = Sha256::new();
         let mut buf = vec![0; 131072];
         let mut count = 0;
+        let mut tick = std::time::Instant::now();
         loop {
+            check()?;
             let n = source.read(&mut buf).map_err(error)?;
             if n == 0 {
                 break;
@@ -208,6 +156,10 @@ fn save(dest: &Path, source: &mut impl Read, size: u64, hash: &str) -> Outcome<(
             }
             digest.update(&buf[..n]);
             out.write_all(&buf[..n]).map_err(error)?;
+            if tick.elapsed().as_millis() > 250 {
+                report(count);
+                tick = std::time::Instant::now();
+            }
         }
         if count != size
             || digest

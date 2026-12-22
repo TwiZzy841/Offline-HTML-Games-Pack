@@ -80,8 +80,8 @@ export async function loadLibrary(): Promise<Library> {
 export const chooseFolder = () => invoke<Library | null>('choose_folder')
 export const star = (file: string, enabled: boolean) =>
   invoke<void>('favorite', { file, enabled })
-export async function play(file: string) {
-  if (native) return invoke<string>('launch', { file })
+export async function play(file: string, direct = false) {
+  if (native) return invoke<string>('launch', { file, direct })
   const link = document.createElement('a')
   link.href = './offline/' + encodeURIComponent(file)
   link.target = '_blank'
