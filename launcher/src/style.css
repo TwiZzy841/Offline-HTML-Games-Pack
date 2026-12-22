@@ -1068,3 +1068,57 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+.game[open] {
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  background: #050609;
+  overflow: hidden;
+}
+.gameBar {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 12px;
+  background: #13141c;
+  border-bottom: 1px solid var(--line);
+}
+.gameBar strong {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gameBar button {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #292a37;
+  flex: none;
+  font-weight: 700;
+}
+.gameBar button:first-child {
+  color: #141909;
+  background: var(--acid);
+}
+.gameBar button:hover {
+  filter: brightness(1.2);
+}
+.game iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  min-height: 0;
+}
+.game p {
+  position: absolute;
+  top: 50%;
+  align-self: center;
+  pointer-events: none;
+}

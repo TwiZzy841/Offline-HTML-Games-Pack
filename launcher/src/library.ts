@@ -81,7 +81,7 @@ export const chooseFolder = () => invoke<Library | null>('choose_folder')
 export const star = (file: string, enabled: boolean) =>
   invoke<void>('favorite', { file, enabled })
 export async function play(file: string) {
-  if (native) return invoke<void>('launch', { file })
+  if (native) return invoke<string>('launch', { file })
   const link = document.createElement('a')
   link.href = './offline/' + encodeURIComponent(file)
   link.target = '_blank'

@@ -8,6 +8,8 @@ use std::{
     sync::Mutex,
 };
 use tauri::{Manager, State};
+mod player;
+use player::Player;
 
 type Outcome<T> = Result<T, String>;
 fn error(e: impl std::fmt::Display) -> String {
@@ -146,7 +148,7 @@ fn favorite(file: String, enabled: bool, lib: State<Library>) -> Outcome<()> {
 }
 
 #[tauri::command]
-fn launch(file: String, lib: State<Library>) -> Outcome<()> {
+fn launch(file: String, lib: State<Library>, player: State<Player>) -> Outcome<String> {
     lib.contains(&file)?;
     let db = lib.db.lock().map_err(error)?;
     let dir = lib
@@ -160,11 +162,20 @@ fn launch(file: String, lib: State<Library>) -> Outcome<()> {
     {
         return Err("Fichier absent. Vérifie le dossier des jeux.".into());
     }
-    // Keep game scripts outside the privileged launcher webview.
-    open::that(path).map_err(error)?;
+    let index = lib
+        .files
+        .iter()
+        .position(|f| f == &file)
+        .ok_or("Jeu inconnu")?;
+    let url = player.start(path, index)?;
     db.execute("INSERT OR REPLACE INTO history VALUES (?1)", [file])
         .map_err(error)?;
-    Ok(())
+    Ok(url)
+}
+
+#[tauri::command]
+fn close_game(player: State<Player>) -> Outcome<()> {
+    player.close()
 }
 
 #[derive(Serialize)]
@@ -274,6 +285,7 @@ fn main() {
             CREATE TABLE IF NOT EXISTS backups(id INTEGER PRIMARY KEY, file TEXT NOT NULL, name TEXT NOT NULL, saved INTEGER NOT NULL DEFAULT (unixepoch()), data BLOB NOT NULL);",
             )?;
             let games: Vec<Game> = serde_json::from_str(include_str!("../../src/games.json"))?;
+            app.manage(Player::default());
             app.manage(Library {
                 db: Mutex::new(db),
                 files: games.into_iter().map(|g| g.file).collect(),
@@ -287,7 +299,7 @@ fn main() {
             backups,
             import_save,
             export_save,
-            launch
+            close_game, launch
         ])
         .run(tauri::generate_context!())
         .expect("Démarrage impossible");

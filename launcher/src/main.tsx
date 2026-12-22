@@ -39,6 +39,8 @@ import {
 } from 'lucide-react'
 import '@fontsource/barlow-condensed/latin-800-italic.css'
 import './style.css'
+import Player, { type Session } from './Player'
+import { invoke } from '@tauri-apps/api/core'
 import Cartridge from './Cartridge'
 import Backups from './Backups'
 import {
@@ -89,6 +91,7 @@ function App() {
   const [motion, setMotion] = useState(() =>
     read('motion', !matchMedia('(prefers-reduced-motion: reduce)').matches),
   )
+  const [session, setSession] = useState<Session | null>(null)
   const [onlyLocal, setOnlyLocal] = useState(false)
   const [lib, setLib] = useState(blank)
   const [ready, setReady] = useState(!native)
@@ -148,13 +151,23 @@ function App() {
     setQuery('')
     setPick('')
     setSort(0)
-    setOnlyLocal(false)
+    if (
+      next === tab &&
+      (genre !== 'Tous' || query || onlyLocal) &&
+      !visible.length
+    )
+      setOnlyLocal(false)
     chips.current?.scrollTo(0, 0)
     scroll()
   }
   function refresh() {
     loadLibrary()
       .then((data) => {
+        setOnlyLocal(
+          native &&
+            data.installed.length > 0 &&
+            data.installed.length < games.length,
+        )
         setLib(data)
         setReady(true)
         setProblem('')
@@ -168,6 +181,11 @@ function App() {
     try {
       const data = await chooseFolder()
       if (data) {
+        setOnlyLocal(
+          native &&
+            data.installed.length > 0 &&
+            data.installed.length < games.length,
+        )
         setLib(data)
         setReady(true)
         setProblem('')
@@ -202,7 +220,8 @@ function App() {
         settings.current?.showModal()
         return
       }
-      await play(current.file)
+      const url = await play(current.file)
+      if (url) setSession({ url, title: current.title })
       remember('recent', [
         current.file,
         ...lib.recent.filter((f) => f !== current.file),
@@ -244,7 +263,14 @@ function App() {
   }, [current, motion])
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (settings.current?.open || e.altKey || e.ctrlKey || e.metaKey) return
+      if (
+        session ||
+        settings.current?.open ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey
+      )
+        return
       if (e.key === 'Escape') {
         setQuery('')
         search.current?.blur()
@@ -291,6 +317,15 @@ function App() {
   const activeFilter = query || genre !== 'Tous' || onlyLocal
   return (
     <>
+      {session && (
+        <Player
+          session={session}
+          close={() => {
+            setSession(null)
+            invoke('close_game').catch((e) => setNotice(String(e)))
+          }}
+        />
+      )}
       <header>
         <div className="shell bar">
           <button
@@ -406,7 +441,7 @@ function App() {
                 </button>
               </div>
             </div>
-            <Cartridge cover={art(current)} motion={motion} />
+            {!session && <Cartridge cover={art(current)} motion={motion} />}
             {count > 1 && (
               <>
                 <div className="dots">

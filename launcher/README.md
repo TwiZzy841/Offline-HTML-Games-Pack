@@ -8,7 +8,7 @@ Sélecteur local pour les 352 fichiers du dossier `offline/`. Le catalogue compr
 - **Navigateur** — Placer le fichier compilé `Offline-Arcade-3D.html` à la racine du pack, à côté du dossier `offline`. Ouvrir ce fichier dans un navigateur moderne. L’aperçu WebGL 2 est remplacé par une jaquette fixe si l’accélération 3D est indisponible.
 - **Navigation** — Cliquer sur une jaquette pour sélectionner le jeu, puis sur Jouer. Les flèches gauche et droite changent de jeu et la touche / active la recherche. Faire glisser la cartouche pour la tourner. Le cœur ajoute ou retire un favori. Le bouton de lecture aléatoire sélectionne un jeu parmi les résultats courants.
 
-Le système ouvre les jeux avec l’application par défaut des fichiers HTML. Les scripts des jeux restent séparés de la partie native. Le navigateur conserve les sauvegardes internes des jeux selon leurs propres règles. Conserver le même navigateur, le même profil et les mêmes chemins pour limiter les pertes de progression.
+Sous Windows, Jouer ouvre une zone intégrée à la fenêtre du lanceur. Le bouton Bibliothèque ferme la partie. Le lecteur utilise une iframe isolée et sert uniquement le fichier sélectionné sur 127.0.0.1. Le port local de chaque jeu (27000 à 27351) doit être libre. Les données de WebView2 sont séparées de celles de Chrome. La version navigateur conserve son fonctionnement par onglets.
 
 ### Sauvegardes
 
